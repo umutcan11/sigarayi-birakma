@@ -841,6 +841,58 @@ html[data-theme="dark"] .sI.b{background:rgba(125,189,235,.14);color:#7DBDEB}
 .pfSw{display:flex;gap:9px;margin-top:10px}
 .pfSw button{width:28px;height:28px;border-radius:50%}
 .pfSw button.on{box-shadow:0 0 0 2px var(--ink),0 0 0 4px var(--air)}
+
+/* ---------- Biz: mektuplar, ilkler, şarkı ---------- */
+.bizCard{padding:6px 4px}
+.bzRow{display:flex;align-items:center;gap:12px;width:100%;padding:11px 10px;border-radius:12px;text-align:left;color:var(--bone)}
+.bzRow+.bzRow{border-top:1px solid var(--line);border-radius:0}
+.bzIc{flex:none;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:rgba(var(--airA),.13);color:var(--air)}
+.bzIc svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.bzTx{flex:1;min-width:0}.bzTx b{display:block;font-size:15px}.bzTx small{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+.bzSide{flex:none;font-size:12px;color:var(--sub);text-align:right;max-width:34%}
+.bzTabs{display:flex;gap:6px;margin:4px 0 14px;background:rgba(var(--inkA),.0);}
+.bzTabs button{flex:1;padding:9px 6px;border-radius:100px;font-size:13.5px;font-weight:700;color:var(--muted);border:1px solid var(--line)}
+.bzTabs button.on{background:var(--air);color:var(--onair);border-color:var(--air)}
+.bzH{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:18px 0 8px}
+.bzW textarea,.bzIn{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:14px;background:transparent;color:var(--bone);font:inherit;font-size:16px;padding:12px 14px;resize:vertical}
+.bzW textarea:focus,.bzIn:focus{outline:none;border-color:var(--air)}
+.bzConds{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.bzConds button{padding:8px 12px;border-radius:100px;border:1px solid var(--line);font-size:13.5px;font-weight:600;color:var(--bone)}
+.bzConds button.on{border-color:var(--air);background:rgba(var(--airA),.14);color:var(--air)}
+.bzDay{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;font-size:14px}
+.bzDay input{width:76px}.bzDay small{flex-basis:100%;color:var(--sub);font-size:12px}
+.bzNote{font-size:12px;color:var(--sub);margin-top:8px;line-height:1.45}
+.bzL{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:8px}
+.bzL.lock{display:flex;align-items:center;gap:10px;border-style:dashed}
+.bzL.lock svg{flex:none;width:18px;height:18px;fill:none;stroke:var(--muted);stroke-width:1.8;stroke-linecap:round}
+.bzL.lock span{flex:1;font-size:14px;font-weight:600}
+.bzL small{display:block;font-size:12px;color:var(--sub);margin-top:6px}.bzL.lock small{margin:0}
+.bzLt{font-size:15px;line-height:1.55;white-space:pre-wrap;word-wrap:break-word}
+.bzEmpty{font-size:13.5px;color:var(--sub);padding:6px 2px}
+.bzF{border-bottom:1px solid var(--line);padding:11px 0}
+.bzFt{font-size:14.5px;font-weight:700}
+.bzFs{display:flex;align-items:center;gap:8px;margin-top:7px;flex-wrap:wrap}
+.bzMe{padding:6px 12px;border-radius:100px;border:1px solid var(--line);font-size:13px;font-weight:700;color:var(--bone)}
+.bzMe.on{background:var(--air);border-color:var(--air);color:var(--onair)}
+.bzFr{font-size:12.5px;color:var(--muted)}.bzFr.on{color:var(--air);font-weight:700}
+.bzFn{font-size:13px;color:var(--muted);margin-top:6px;line-height:1.4}
+.bzPh{display:flex;gap:8px;margin-top:8px}
+.bzPh img{width:84px;height:84px;object-fit:cover;border-radius:12px;background:rgba(var(--inkA),.08)}
+.bzEd{margin-top:10px;display:grid;gap:8px}
+.bzEdA{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.bzEdA .pBtn{margin:0;flex:1}
+.bzLink{font-size:13px;font-weight:700;color:var(--air);padding:6px 2px}
+.bzSong{border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;align-items:center;gap:12px}
+.bzSong b{display:block;font-size:15px}.bzSong small{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+.bzSong a{flex:none;padding:9px 16px;border-radius:100px;background:var(--air);color:var(--onair);font-weight:800;font-size:14px;text-decoration:none}
+.bzCr{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:12px}
+.bzCr button,.bzCr a{padding:9px 16px;border-radius:100px;border:1px solid rgba(var(--airA),.5);color:var(--air);font-size:13.5px;font-weight:700;text-decoration:none;background:rgba(var(--airA),.08)}
+.bzLtr{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;padding:24px;background:var(--ink)}
+.bzLtr[hidden],.bzDay[hidden],.bzCr [hidden]{display:none}
+.bzLtrIn{width:100%;max-width:360px;max-height:80vh;overflow-y:auto;text-align:left}
+.bzLtrIn small{display:block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--air);margin-bottom:12px}
+.bzLtrIn .bzLt{font-size:18px;line-height:1.6;color:var(--bone)}
+.bzLtrIn button{margin-top:22px;width:100%;padding:13px;border-radius:100px;background:var(--air);color:var(--onair);font-weight:800;font-size:15px}
 .pfF{display:block;padding:10px 0;border-bottom:1px solid var(--line)}
 .pfF span{display:block;font-size:12px;font-weight:700;color:var(--muted)}
 .pfF input{width:100%;margin-top:4px;border:none;background:none;padding:0;font-size:16px;font-weight:700;color:var(--bone)}
@@ -971,6 +1023,10 @@ html[data-theme="dark"] .sI.b{background:rgba(125,189,235,.14);color:#7DBDEB}
   <div class="head"><span class="eyebrow">Arkadaşın</span></div>
   <div class="pcard" id="frCard"></div>
 </section>
+<section id="bizSec" hidden>
+  <div class="head"><span class="eyebrow">Biz</span></div>
+  <div class="pcard bizCard" id="bizCard"></div>
+</section>
 <section>
   <div class="head"><span class="eyebrow">Bu hafta</span></div>
   <div class="pcard" id="sumCard"></div>
@@ -1082,6 +1138,12 @@ html[data-theme="dark"] .sI.b{background:rgba(125,189,235,.14);color:#7DBDEB}
   <div class="pfNote">Bu bilgiler sadece telefonunda ve şifreli yedeğinde kalır. Coda yalnızca adını ve gün sayını görür.</div>
   <button class="pBtn" id="pfSave">Kaydet</button>
 </div></div>
+<div class="sheet" id="bizSheet"><div class="shBox" role="dialog" aria-label="Biz">
+  <div class="shHead"><b>Biz</b><button id="bzX" aria-label="Kapat">×</button></div>
+  <div class="bzTabs" id="bzTabs"><button data-t="mektup" class="on">Mektuplar</button><button data-t="ilk">İlkler</button><button data-t="sarki">Şarkı</button></div>
+  <div id="bzBody"></div>
+  <input type="file" accept="image/*" id="bzFile" hidden>
+</div></div>
 <div class="toast" id="toast" role="status"></div>
 <div class="wLand" id="wLand"><div class="step">Nefes · widget özeti</div><div id="wlBody"><p class="qs">Yükleniyor...</p></div></div>
 <div class="undoBar" id="undoBar" role="status"><span id="undoTxt"></span><button id="undoBtn">Geri al</button></div>
@@ -1104,7 +1166,9 @@ html[data-theme="dark"] .sI.b{background:rgba(125,189,235,.14);color:#7DBDEB}
     <div class="sub" id="sub">İstek dalga gibidir, birkaç dakikada söner. Sen sadece nefesi takip et, gerisini zaman halleder.</div>
     <div class="veilReasons" id="veilReasons"></div>
     <button class="toFr" id="toFr" hidden></button>
+    <div class="bzCr" id="bzCr"><button id="bzOpenL" hidden></button><a id="bzSongL" hidden target="_blank" rel="noopener"></a></div>
   </div>
+  <div class="bzLtr" id="bzLtr" hidden></div>
   <div id="cmMove" class="cmPane" hidden>
     <div class="mvTop"><span id="mvIdx">1 / 6</span><span id="mvTot">3:00</span></div>
     <div class="mvName" id="mvName">Yerinde tempolu yürü</div>
@@ -1171,7 +1235,7 @@ const D=86400,H=3600,Y=365*D;
 // Veri servisi sabit: kendi Cloudflare Worker'ın. Ayarlardan girilmez.
 const WORKER_URL='https://sigara-birakma.utkun.workers.dev/';
 // Sürüm notu: sw.js'teki NOT ile aynı. Güncellemeden sonraki ilk açılışta bir kez gösterilir.
-const SURUM_NOTU={v:'v26',t:'Yeni simge hazır: içinden filiz çıkan yeşil akciğer. Ana ekranda görmek için uygulamayı ana ekrandan silip Safari ile yeniden ekle. Önce verilerini buluta yedekle.'};
+const SURUM_NOTU={v:'v27',t:'Yeni: Biz bölümü (İlerleme sekmesinde). Birbirinize kilitli mektup yazın, sigarasız ilklerinizi albüme ekleyin, kriz anı için bir şarkı seçin. Yedekten dönünce Coda bağlantısı artık kopmuyor.'};
 const AUTO_DEFAULTS={
   everyDays:7,
   hour:9,
@@ -1891,6 +1955,7 @@ function notify(t,b){try{if(window.Notification&&Notification.permission==='gran
 
 function migrate(){
  S.auto=Object.assign({},AUTO_DEFAULTS,S.auto||{});
+ S.box=Object.assign({rec:[],sent:[],fm:{},ff:{},cm:[],cf:[],songMe:null,songFr:null,linked:false,lastFetch:0},S.box||{});
  // kilit sistemi öncesinden kalan kayıt: fiyat ve faiz kaynakları güvenilmez, elle girilen korunsun
  if(!S.auto.locks)S.auto.locks={price:true,deposit:true};
  // v8: worker adresi sabitlendi, faiz ve TÜFE serileri düzeltildi. Bir kerelik:
@@ -2138,6 +2203,146 @@ function craveSub(){const t=craveTypical();
 function crisisStats(){const t=craveTypical(),o={};if(t)o.typDur=Math.round(t.m);
   const iv=S.log.filter(l=>l.type==='won'&&l.intensity).slice(0,20).map(l=>l.intensity);
   if(t&&iv.length>=3)o.typInt=Math.round(iv.reduce((a,b)=>a+b,0)/iv.length*10)/10;return o}
+
+/* ---------- Biz: kilitli mektuplar, ilkler albümü, kriz şarkısı ----------
+ * Veri ikinizin ortak kutusunda (worker). Açılmış mektuplar telefona da yazılır ve bulut yedeğine girer.
+ * Hiçbir yerde mektup silme yolu yok: sunucu cevabında olmasa bile telefondaki açılmış mektup kalır. */
+const FIRSTS=[['kahve','İlk sigarasız sabah kahvesi'],['cay','İlk sigarasız çay'],['yemek','Yemekten sonra ilk sigarasız an'],['uyanis','İlk sigarasız uyanış'],
+  ['yol','İlk sigarasız uzun yol'],['sinav','İlk sigarasız sınav ya da ders'],['stres','İlk sigarasız stresli gün'],['parti','İlk sigarasız parti'],
+  ['alkol','İçkili ilk sigarasız gece'],['tartisma','İlk sigarasız tartışma'],['tatil','İlk sigarasız tatil'],['mac','İlk sigarasız maç']];
+const SONG_RE=/^https:\/\/(open\.spotify\.com|spotify\.link|(www\.|m\.|music\.)?youtube\.com|youtu\.be|music\.apple\.com)\//;
+const BZI={mail:'<path d="M4 6.5h16v11H4z"/><path d="M4.5 7l7.5 6 7.5-6"/>',star:'<path d="M12 4l2.3 4.8 5.2.7-3.8 3.6.9 5.2L12 15.8 7.4 18.3l.9-5.2-3.8-3.6 5.2-.7z"/>',
+  music:'<path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>',lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'};
+function sufV(name){const l=String(name||'').toLocaleLowerCase('tr');const v=(l.match(/[aeıioöuü](?=[^aeıioöuü]*$)/)||['e'])[0];return{l,v,endV:/[aeıioöuü]$/.test(l)}}
+function abl(name){const n=String(name||'').trim(),x=sufV(n);return n+"'"+(/[fstkçşhp]$/.test(x.l)?'t':'d')+('aıou'.includes(x.v)?'an':'en')}
+function gen(name){const n=String(name||'').trim(),x=sufV(n);const m={a:'ın',ı:'ın',e:'in',i:'in',o:'un',u:'un',ö:'ün',ü:'ün'}[x.v]||'in';return n+"'"+(x.endV?'n':'')+m}
+function bzDate(t){return new Date(t).toLocaleDateString('tr-TR',{day:'numeric',month:'long'})}
+function bzCond(l){return l.cond==='gun'?l.n+'. gününde açılır':l.cond==='gece'?'Zor bir gecede açılır':'Krizde açılır'}
+function bzFrName(){return S.friend.name||'Arkadaşın'}
+function boxApply(j){const B=S.box,v=j.box;if(!v)return;if('linked' in j)B.linked=!!j.linked;else B.linked=true;
+  const m=new Map((B.rec||[]).map(l=>[l.id,l]));
+  for(const l of v.received){const o=m.get(l.id);if(l.openedAt||!o||!o.openedAt)m.set(l.id,Object.assign({},o||{},l))}
+  B.rec=[...m.values()].sort((a,b)=>b.at-a.at);
+  const sm=new Map((B.sent||[]).map(l=>[l.id,l]));for(const l of v.sent)sm.set(l.id,Object.assign({},sm.get(l.id)||{},l));B.sent=[...sm.values()].sort((a,b)=>b.at-a.at);
+  B.fm=v.firstsMe||{};B.ff=v.firstsFr||{};B.cm=v.customMe||[];B.cf=v.customFr||[];B.songMe=v.songMe;B.songFr=v.songFr}
+async function boxFetch(force){
+  const B=S.box;if(!navigator.onLine||!S.sk||!S.devId)return;
+  if(!S.friend.on&&!B.linked&&!(B.rec.length||B.sent.length))return;
+  if(!force&&Date.now()-(B.lastFetch||0)<5*60e3)return;
+  B.lastFetch=Date.now();
+  try{const r=await fetch(WORKER_URL+'box?id='+S.devId,{cache:'no-store',headers:{'X-Nefes-Key':S.sk}});const j=await r.json();if(!j.ok)return;
+    boxApply(j);await DB.set(S);renderBiz();if($('bizSheet').classList.contains('open'))renderBizSheet();
+    if(j.opened&&j.opened.length){const l=B.rec.find(x=>x.id===j.opened[0]);if(l){toast(abl(bzFrName())+' '+l.n+'. gün mektubu açıldı');openBiz('mektup')}}
+  }catch(e){}
+}
+async function boxPost(path,body){const j=await postJSON('box/'+path,Object.assign({id:S.devId},body));boxApply(j);await DB.set(S);renderBiz();return j}
+function renderBiz(){
+  const sec=$('bizSec');if(!sec)return;const B=S.box,F=S.friend;
+  const show=F.on||B.rec.length||B.sent.length;sec.hidden=!show;if(!show)return;
+  const nm=esc(bzFrName()),lock=B.rec.filter(l=>!l.openedAt).length,open=B.rec.length-lock;
+  const row=(t,ic,ti,sub,side)=>'<button class="bzRow" data-t="'+t+'"><span class="bzIc"><svg viewBox="0 0 24 24">'+BZI[ic]+'</svg></span><span class="bzTx"><b>'+ti+'</b><small>'+sub+'</small></span><span class="bzSide">'+side+'</span></button>';
+  $('bizCard').innerHTML=
+    row('mektup','mail','Mektuplar',lock?lock+' kilitli mektubun var':open?open+' mektup okudun':'Kilitli bir mektup yaz',B.sent.length?B.sent.length+' yazdın':'')+
+    row('ilk','star','İlkler albümü','Sen '+Object.keys(B.fm).length+' · '+nm+' '+Object.keys(B.ff).length,'')+
+    row('sarki','music','Kriz şarkısı',B.songFr?esc(gen(bzFrName()))+' şarkısı hazır':nm+' henüz seçmedi',B.songMe?'Seninki seçili':'Sen de seç');
+  $('bizCard').querySelectorAll('.bzRow').forEach(b=>b.onclick=()=>openBiz(b.dataset.t));
+}
+let bzTab='mektup',bzCondSel='kriz',bzEdit=null,bzPhoto;const phCache=new Map();
+function openBiz(t){bzTab=t||bzTab;bzEdit=null;$('bizSheet').classList.add('open');renderBizSheet();boxFetch(true)}
+function closeBiz(){$('bizSheet').classList.remove('open');bzEdit=null}
+function bzNextDay(){const d=frDays();return [3,7,14,21,30,60,90,180,365,730].find(x=>x>d)||d+30}
+function renderBizSheet(){
+  const B=S.box,F=S.friend,nm=esc(bzFrName()),can=F.on&&B.linked!==false;
+  $('bzTabs').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t===bzTab));
+  let h='';
+  if(bzTab==='mektup'){
+    const keep=$('bzTxt')?$('bzTxt').value:'',keepN=$('bzN')?$('bzN').value:'';
+    if(can)h+='<div class="bzW"><div class="bzH" style="margin-top:4px">'+esc(dat(bzFrName()))+' kilitli mektup</div>'+
+      '<textarea id="bzTxt" maxlength="1500" rows="5" placeholder="Ona ne söylemek istersin?"></textarea>'+
+      '<div class="bzConds" id="bzConds">'+[['kriz','Krizde aç'],['gece','Zor bir gecede'],['gun','Belli bir günde']].map(c=>'<button data-c="'+c[0]+'"'+(bzCondSel===c[0]?' class="on"':'')+'>'+c[1]+'</button>').join('')+'</div>'+
+      '<div class="bzDay" id="bzDay"'+(bzCondSel==='gun'?'':' hidden')+'><input class="bzIn" id="bzN" inputmode="numeric" maxlength="4"><span>. gününde açılsın</span><small>'+nm+' şu an '+frDays()+'. gününde</small></div>'+
+      '<button class="pBtn" id="bzSend">Kilitle ve gönder</button>'+
+      '<div class="bzNote">Gönderdikten sonra mektup değiştirilemez ve silinemez. Kilidi açılana kadar '+nm+' içini göremez, sadece ne zaman açılacağını görür.</div></div>';
+    else h+='<div class="bzEmpty">Mektup yazmak için '+nm+' ile bağlı olman gerekiyor. Eski mektupların aşağıda duruyor.</div>';
+    h+='<div class="bzH">Sana gelenler</div>';
+    h+=B.rec.length?B.rec.map(l=>l.openedAt?'<div class="bzL"><div class="bzLt">'+esc(l.text||'')+'</div><small>'+nm+' · '+bzDate(l.at)+' yazdı · '+bzDate(l.openedAt)+' açtın</small></div>'
+      :'<div class="bzL lock"><svg viewBox="0 0 24 24">'+BZI.lock+'</svg><span>'+bzCond(l)+'</span><small>'+bzDate(l.at)+'</small></div>').join(''):'<div class="bzEmpty">Henüz mektup yok.</div>';
+    h+='<div class="bzH">Senin yazdıkların</div>';
+    h+=B.sent.length?B.sent.map(l=>'<div class="bzL"><div class="bzLt">'+esc(l.text)+'</div><small>'+bzDate(l.at)+' · '+(l.openedAt?bzDate(l.openedAt)+' açtı':'Kilitli · '+bzCond(l).toLocaleLowerCase('tr'))+'</small></div>').join(''):'<div class="bzEmpty">Henüz yazmadın.</div>';
+    $('bzBody').innerHTML=h;
+    if(can){$('bzTxt').value=keep;$('bzN').value=keepN||bzNextDay();
+      $('bzConds').onclick=e=>{const c=e.target.dataset&&e.target.dataset.c;if(!c)return;bzCondSel=c;$('bzConds').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.c===c));$('bzDay').hidden=c!=='gun'};
+      $('bzSend').onclick=async()=>{const t=$('bzTxt').value.trim(),n=parseInt($('bzN').value,10);
+        if(t.length<2){toast('Önce mektubu yaz');return}
+        if(bzCondSel==='gun'&&!(n>=1&&n<=3650)){toast('Gün 1 ile 3650 arasında olmalı');return}
+        if(bzCondSel==='gun'&&n<=frDays()){toast(nm.replace(/&#39;/g,"'")+' bu günü geçti, daha ileri bir gün seç');return}
+        $('bzSend').disabled=true;
+        try{await boxPost('letter',{text:t,cond:bzCondSel,n:bzCondSel==='gun'?n:0});$('bzTxt').value='';toast('Mektup kilitlendi ve gönderildi');renderBizSheet()}
+        catch(e){toast(e.message);$('bzSend').disabled=false}};}
+    return;
+  }
+  if(bzTab==='ilk'){
+    const list=FIRSTS.concat((B.cm||[]).map(c=>[c.fid,c.t]),(B.cf||[]).map(c=>[c.fid,c.t,1]));
+    const ph=(pid)=>pid?'<img data-ph="'+pid+'" alt="">':'';
+    h+='<div class="bzNote" style="margin:0 0 6px">Sigarasız yaşadığın ilk anları işaretle. İstersen not ve fotoğraf ekle, '+nm+' de görsün.</div>';
+    h+=list.map(([k,t,frOnly])=>{const me=B.fm[k],fr=B.ff[k];
+      let r='<div class="bzF"><div class="bzFt">'+esc(t)+'</div><div class="bzFs">'+
+        (frOnly?'':'<button class="bzMe'+(me?' on':'')+'" data-f="'+k+'">'+(me?'Sen · '+bzDate(me.at):'Yaşadım')+'</button>')+
+        '<span class="bzFr'+(fr?' on':'')+'">'+nm+(fr?' · '+bzDate(fr.at):' henüz değil')+'</span></div>';
+      if(me&&(me.note||me.ph))r+='<div class="bzFn">'+(me.note?'Sen: '+esc(me.note):'')+'</div><div class="bzPh">'+ph(me.ph)+'</div>';
+      if(fr&&(fr.note||fr.ph))r+='<div class="bzFn">'+(fr.note?nm+': '+esc(fr.note):'')+'</div><div class="bzPh">'+ph(fr.ph)+'</div>';
+      if(bzEdit===k)r+='<div class="bzEd"><input class="bzIn" id="bzNote" maxlength="140" placeholder="Kısa bir not (isteğe bağlı)" value="'+esc(me&&me.note||'')+'">'+
+        '<div class="bzEdA"><button class="bzLink" id="bzPick">'+(bzPhoto?'Fotoğraf seçildi':me&&me.ph?'Fotoğrafı değiştir':'Fotoğraf ekle')+'</button>'+(me&&me.ph?'<button class="bzLink" id="bzPhDel">Fotoğrafı kaldır</button>':'')+'</div>'+
+        '<div class="bzEdA"><button class="pBtn" id="bzFSave">'+(me?'Kaydet':'İşaretle')+'</button>'+(me?'<button class="pBtn sec" id="bzFOff">İşareti kaldır</button>':'')+'</div></div>';
+      return r+'</div>'}).join('');
+    if(can)h+='<div class="bzEd" style="margin-top:14px"><input class="bzIn" id="bzCus" maxlength="50" placeholder="Kendi ilkini ekle, örn. İlk sigarasız konser"><button class="pBtn sec" id="bzCusB" style="margin:0">Ekle</button></div>';
+    $('bzBody').innerHTML=h;
+    $('bzBody').querySelectorAll('img[data-ph]').forEach(loadPh);
+    $('bzBody').querySelectorAll('.bzMe').forEach(b=>b.onclick=()=>{if(!can){toast('Bağlı değilsin');return}bzEdit=bzEdit===b.dataset.f?null:b.dataset.f;bzPhoto=undefined;renderBizSheet()});
+    if($('bzPick'))$('bzPick').onclick=()=>$('bzFile').click();
+    if($('bzPhDel'))$('bzPhDel').onclick=()=>{bzPhoto=null;$('bzPhDel').textContent='Kaldırılacak'};
+    if($('bzFSave'))$('bzFSave').onclick=async()=>{const b=$('bzFSave');b.disabled=true;
+      try{const body={fid:bzEdit,note:$('bzNote').value};if(bzPhoto!==undefined)body.photo=bzPhoto;await boxPost('first',body);bzEdit=null;bzPhoto=undefined;toast('Albüme eklendi');renderBizSheet()}
+      catch(e){toast(e.message);b.disabled=false}};
+    if($('bzFOff'))$('bzFOff').onclick=async()=>{try{await boxPost('first',{fid:bzEdit,off:true});bzEdit=null;renderBizSheet()}catch(e){toast(e.message)}};
+    if($('bzCusB'))$('bzCusB').onclick=async()=>{const t=$('bzCus').value.trim();if(t.length<3){toast('En az 3 harf');return}
+      try{await boxPost('first',{title:t});renderBizSheet()}catch(e){toast(e.message)}};
+    return;
+  }
+  // şarkı
+  const sf=B.songFr,sm=B.songMe;
+  h+='<div class="bzH" style="margin-top:4px">'+esc(gen(bzFrName()))+' senin için seçtiği</div>';
+  h+=sf?'<div class="bzSong"><div style="flex:1;min-width:0"><b>'+esc(sf.title||'Kriz şarkın')+'</b><small>'+bzDate(sf.at)+' seçti</small></div><a href="'+esc(sf.url)+'" target="_blank" rel="noopener">Çal</a></div>':'<div class="bzEmpty">'+nm+' henüz bir şarkı seçmedi.</div>';
+  h+='<div class="bzH">'+esc(dat(bzFrName()))+' şarkı seç</div>';
+  if(can)h+='<div class="bzEd" style="margin:0"><input class="bzIn" id="bzSU" inputmode="url" placeholder="Spotify, YouTube ya da Apple Music bağlantısı" value="'+esc(sm&&sm.url||'')+'">'+
+    '<input class="bzIn" id="bzST" maxlength="60" placeholder="Şarkının adı (isteğe bağlı)" value="'+esc(sm&&sm.title||'')+'">'+
+    '<div class="bzEdA"><button class="pBtn" id="bzSS">Kaydet</button>'+(sm?'<button class="pBtn sec" id="bzSD">Kaldır</button>':'')+'</div>'+
+    '<div class="bzNote">Şarkıyı uygulamada aç, Paylaş > Bağlantıyı kopyala de, buraya yapıştır. Bir şarkı 3-4 dakika sürer, bir krizin süresi kadar. Kriz ekranında '+nm+' tek dokunuşla açar.</div></div>';
+  $('bzBody').innerHTML=h;
+  if($('bzSS'))$('bzSS').onclick=async()=>{const u=$('bzSU').value.trim();if(!SONG_RE.test(u)){toast('Spotify, YouTube ya da Apple Music bağlantısı olmalı');return}
+    try{await boxPost('song',{url:u,title:$('bzST').value});toast('Şarkı kaydedildi');renderBizSheet()}catch(e){toast(e.message)}};
+  if($('bzSD'))$('bzSD').onclick=async()=>{try{await boxPost('song',{url:''});renderBizSheet()}catch(e){toast(e.message)}};
+}
+async function loadPh(img){const pid=img.dataset.ph;
+  if(phCache.has(pid)){img.src=phCache.get(pid);return}
+  try{const j=await postJSON('box/photo',{id:S.devId,pid});if(j.data){phCache.set(pid,j.data);img.src=j.data}}catch(e){}}
+async function bzResize(f){
+  const url=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(f)});
+  const img=new Image();await new Promise((ok,no)=>{img.onload=ok;img.onerror=no;img.src=url});
+  for(const [mx,q] of [[1000,.78],[800,.7],[640,.62],[480,.55]]){
+    const k=Math.min(1,mx/Math.max(img.naturalWidth,img.naturalHeight)),c=document.createElement('canvas');
+    c.width=Math.round(img.naturalWidth*k);c.height=Math.round(img.naturalHeight*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+    const d=c.toDataURL('image/jpeg',q);if(d.length<=290000)return d}
+  throw new Error('Fotoğraf çok büyük')}
+// kriz ekranı: açılmamış mektup varsa düğme, şarkı varsa bağlantı
+function renderBizCrisis(){const B=S.box,F=S.friend,nm=bzFrName(),h=new Date().getHours(),night=h>=22||h<7;
+  const has=F.on&&B.rec.some(l=>!l.openedAt&&(l.cond==='kriz'||(night&&l.cond==='gece')));
+  $('bzOpenL').hidden=!has;if(has)$('bzOpenL').textContent=abl(nm)+' bir mektup var · aç';
+  const sf=F.on&&B.songFr;$('bzSongL').hidden=!sf;if(sf){$('bzSongL').href=sf.url;$('bzSongL').textContent=gen(nm)+' şarkısı'+(sf.title?' · '+sf.title:'')}
+  $('bzLtr').hidden=true}
+function showLetter(l){$('bzLtr').innerHTML='<div class="bzLtrIn"><small>'+esc(abl(bzFrName()))+' · '+bzDate(l.at)+'</small><div class="bzLt">'+esc(l.text)+'</div><button id="bzLtrX">Nefese dön</button></div>';
+  $('bzLtr').hidden=false;$('bzLtrX').onclick=()=>{$('bzLtr').hidden=true}}
+
 function startCrave(){
   $('veil').classList.add('open');$('acts').style.display='none';
   $('tagStep').style.display='none';$('slipStep').style.display='none';
@@ -2146,7 +2351,7 @@ function startCrave(){
   $('frNote').textContent='';$('frNote').classList.remove('msg');
   crisisAt0=Date.now();
   {const F=S.friend,on=F.on&&F.name;$('tabYaz').textContent=on?F.name.slice(0,10):'Yaz';$('toFr').hidden=!on;if(on)$('toFr').textContent=dat(F.name)+' ulaş'}
-  friendPing('crisis',undefined,crisisStats()).then(pingNote);wakeOn();
+  friendPing('crisis',undefined,crisisStats()).then(pingNote);wakeOn();renderBizCrisis();
   // Arkadaşın kriz sırasında mesaj gönderirse burada görünsün
   clearInterval(cmPollT);cmPollT=S.friend.on?setInterval(()=>friendFetch(true).then(showFriendMsg),15000):null;
   endAt=Date.now()+240000;breathI=0;moveReset();
@@ -2386,8 +2591,8 @@ $('impFile').onchange=e=>{
     if(typeof d!=='object'||d===null||!('quitAt' in d)){alert('Bu bir Nefes yedeği gibi görünmüyor.');return}
     const g=Math.floor((Date.now()-d.quitAt)/D/1000);
     if(!confirm('Yedek yüklenecek ve şu anki kayıt değiştirilecek.\n\nYedekteki seri: '+g+' gün\nKayıt sayısı: '+((d.log||[]).length)+'\n\nDevam edilsin mi?'))return;
-    // kimlik, bildirim aboneliği ve widget bu telefona ait: yedekten gelmez
-    const own={devId:S.devId,push:S.push,widget:S.widget,cloud:S.cloud,friend:S.friend};
+    // kimlik yedekte varsa yedekten gelir (Coda bağlantısı kopmasın), yoksa bu telefonunki kalır
+    const own=restoreOwn(d,true);
     S=Object.assign({},S,d,own);migrate();
     await DB.set(S);location.reload();
   };
@@ -2444,6 +2649,12 @@ function go(pg){
 }
 document.querySelectorAll('.tabbar button').forEach(b=>b.onclick=()=>go(b.dataset.go));
 document.querySelector('.now-card').onclick=()=>go('vucut');
+$('bzX').onclick=closeBiz;$('bizSheet').onclick=e=>{if(e.target.id==='bizSheet')closeBiz()};
+$('bzTabs').onclick=e=>{const t=e.target.dataset&&e.target.dataset.t;if(!t)return;bzTab=t;bzEdit=null;renderBizSheet()};
+$('bzFile').onchange=async e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;
+  try{bzPhoto=await bzResize(f);if($('bzPick'))$('bzPick').textContent='Fotoğraf seçildi'}catch(_){toast('Fotoğraf açılamadı')}};
+$('bzOpenL').onclick=async()=>{const b=$('bzOpenL');b.disabled=true;
+  try{const j=await boxPost('open',{});b.hidden=true;showLetter(j.letter)}catch(e){toast(e.message)}finally{b.disabled=false}};
 $('pfX').onclick=closeProfile;$('profSheet').onclick=e=>{if(e.target.id==='profSheet')closeProfile()};
 $('pfName').oninput=()=>{if(!pf.photo)pfDraw()};
 $('pfDel').onclick=()=>{pf.photo=null;pfDraw()};
@@ -3232,9 +3443,18 @@ async function codeKeys(code){
   const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:te.encode('nefes-yedek-v1'),iterations:150000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
   return {k,key};
 }
+// Yedekten dönerken: yedekte kimlik varsa onu al (aynı kişi, yeni kurulum). Yoksa (eski yedek) bu telefonunkini koru.
+function restoreOwn(d,keepCloud){
+  const hasId=/^[a-f0-9]{32}$/.test(d.devId||'')&&/^[a-f0-9]{32,64}$/.test(d.sk||'');
+  const o=hasId?{push:Object.assign({},S.push,{lastHash:'',lastSync:0}),widget:S.widget}
+    :{devId:S.devId,sk:S.sk,push:S.push,widget:S.widget,friend:S.friend};
+  if(keepCloud)o.cloud=S.cloud;return o}
 function backupPayload(){
   const o=JSON.parse(JSON.stringify(S));
-  ['push','widget','devId','cloud','friend','lastSeenAt'].forEach(k=>delete o[k]);
+  // kimlik (devId, sk) ve arkadaş bağlantısı yedeğe girer: telefon değişince ya da uygulama silinip
+  // geri yüklenince aynı cihaz olarak devam edilir, Coda bağlantısı ve ortak kutu kopmaz. Yedek şifreli.
+  ['push','widget','cloud','lastSeenAt'].forEach(k=>delete o[k]);
+  if(o.friend){o.friend.lastFetch=0;o.friend.missAt=0}
   if(o.auto){o.auto.lastCheck=0;o.auto.lastMsg=''}
   return JSON.stringify(o);
 }
@@ -3269,7 +3489,7 @@ async function restoreFlow(){
     const {data,at,code:c}=await cloudFetch(code);
     const g=Math.floor((Date.now()-data.quitAt)/D/1000);
     if(!confirm('Yedek bulundu ('+niceDate(at)+').\n\nSeri: '+g+' gün\nKayıt sayısı: '+((data.log||[]).length)+'\n\nBu telefondaki kayıt bununla değiştirilsin mi?'))return;
-    const own={devId:S.devId,push:S.push,widget:S.widget,friend:S.friend};
+    const own=restoreOwn(data,false);
     S=Object.assign({},S,data,own,{onboarded:true,cloud:{on:true,code:c,lastAt:at,lastHash:'',saved:true,err:''}});migrate();
     await DB.set(S);location.reload();
   }catch(e){alert('Geri yüklenemedi: '+e.message)}
@@ -3330,7 +3550,7 @@ async function friendFetch(force){
       else if(Date.now()-S.friend.missAt>=60e3){S.friend.on=false;S.friend.missAt=0;S.friend.err='Arkadaşın bağlantıyı kaldırdı.'}
     }
     else if(S.friend.inviteUntil&&Date.now()>S.friend.inviteUntil){S.friend.invite=''}
-    await DB.set(S);renderFriendUI();
+    await DB.set(S);renderFriendUI();renderBiz();boxFetch(false);
   }catch(e){}
 }
 function frName(){const v=($('frMe')&&$('frMe').value||S.friend.myName||'').trim().slice(0,24);if(v)S.friend.myName=v;return v}
@@ -3582,10 +3802,10 @@ function renderFriendBox(force){
 $('frChip').onclick=()=>{if(frInCrisis())friendSupport();else go('ilerleme')};
 // yeni service worker devreye girince sürümünü sunucuya bildir (yeni bildirim biçimi için)
 if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('controllerchange',()=>setTimeout(()=>{if(S.onboarded)syncDevice(false)},1500));
-addEventListener('hashchange',()=>{const g=location.hash.slice(1);if(!S.onboarded||!['arkadas','destek','tebrik'].includes(g))return;
-  history.replaceState(null,'',location.pathname);if(g==='arkadas'){go('ilerleme');friendFetch(true)}else goFriend(g)});
+addEventListener('hashchange',()=>{const g=location.hash.slice(1);if(!S.onboarded||!['arkadas','destek','tebrik','biz'].includes(g))return;
+  history.replaceState(null,'',location.pathname);if(g==='biz'){go('ilerleme');openBiz()}else if(g==='arkadas'){go('ilerleme');friendFetch(true)}else goFriend(g)});
 if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',e=>{const g=e.data&&e.data.go;
-  if(g==='arkadas'){go('ilerleme');friendFetch(true)}else if(g==='destek'||g==='tebrik')goFriend(g)});
+  if(g==='biz'){go('ilerleme');openBiz()}else if(g==='arkadas'){go('ilerleme');friendFetch(true)}else if(g==='destek'||g==='tebrik')goFriend(g)});
 
 $('logToggle').onclick=()=>{showLog=!showLog;renderSettings(true)};
 $('tlClear').onclick=()=>{sysFilter=null;renderBody(false)};
@@ -3622,7 +3842,9 @@ $('wipe').onclick=async()=>{if(confirm('Tüm kayıt silinecek ve kurulum ekranı
     maybeAutoCheck();
     syncDevice(false);
     cloudBackup(false);friendFetch(true);renderFriendUI();
-    if(location.hash==='#arkadas'){go('ilerleme');history.replaceState(null,'',location.pathname)}
+    renderBiz();
+    if(location.hash==='#biz'){go('ilerleme');history.replaceState(null,'',location.pathname);openBiz()}
+    else if(location.hash==='#arkadas'){go('ilerleme');history.replaceState(null,'',location.pathname)}
     else if(location.hash==='#destek'||location.hash==='#tebrik'){const g=location.hash.slice(1);history.replaceState(null,'',location.pathname);goFriend(g)}
     // kurulumu bitmiş biri bu notu görmediyse güncelleme gelmiş demektir (yeni kurulum finish() içinde işaretlenir)
     if(S.seenVer!==SURUM_NOTU.v){S.seenVer=SURUM_NOTU.v;DB.set(S);setTimeout(()=>showUndo(SURUM_NOTU.t,null,'Tamam'),1800)}
