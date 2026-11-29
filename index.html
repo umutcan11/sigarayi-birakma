@@ -269,6 +269,49 @@ body{padding-bottom:calc(env(safe-area-inset-bottom) + 92px)!important}
 .gNote{font-size:12.5px;color:var(--muted);margin-top:7px}
 .gNote b{color:var(--bone);font-weight:600}
 .gAdd{font-size:12.5px;color:var(--air);padding:0}
+
+/* ---------- Para: ikimiz ---------- */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:-4px 0 18px}
+.duoC{background:var(--surface);border-radius:16px;padding:12px 13px;display:flex;flex-direction:column;gap:3px;min-width:0}
+.duoH{display:flex;align-items:center;gap:8px;min-width:0}
+.duoAv{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;color:#fff;overflow:hidden}
+.duoAv img{width:100%;height:100%;object-fit:cover}
+.duoN{font-size:13px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.duoV{font-size:22px;font-weight:800;letter-spacing:-.02em;margin-top:6px;font-variant-numeric:tabular-nums}
+.duoS{font-size:12px;color:var(--muted)}
+.duoBar{height:6px;border-radius:3px;background:var(--line);overflow:hidden;display:flex;margin-top:2px}
+.duoBar i{display:block;height:100%;background:var(--air)}.duoBar i.c{background:var(--ember)}
+.mSec{margin-bottom:18px}
+.uRow{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.uRow:last-of-type{border-bottom:none}
+.uN{flex:none;min-width:44px;font-size:24px;font-weight:800;letter-spacing:-.02em;color:var(--air);font-variant-numeric:tabular-nums}
+.uT{flex:1;min-width:0}.uT b{display:block;font-size:14.5px}.uT small{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.uX{flex:none;width:28px;height:28px;border-radius:50%;color:var(--sub);font-size:17px}
+.uMini{height:4px;border-radius:2px;background:var(--line);overflow:hidden;margin-top:6px}.uMini i{display:block;height:100%;background:var(--air)}
+.uChips{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.uChips button{padding:7px 12px;border-radius:100px;border:1px dashed var(--line);font-size:13px;font-weight:600;color:var(--bone)}
+.uForm{display:grid;grid-template-columns:1fr 104px;gap:8px;margin-top:10px}
+.uForm .pBtn{grid-column:1/-1;margin:0}
+.uAdd{font-size:13px;font-weight:700;color:var(--air);padding:10px 0 2px}
+.wRow{padding:11px 0;border-bottom:1px solid var(--line)}
+.wRow:last-of-type{border-bottom:none}
+.wTop{display:flex;align-items:baseline;gap:10px}
+.wTop b{flex:1;min-width:0;font-size:14.5px}
+.wTop span{flex:none;font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.wBar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:8px}
+.wBar i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,var(--cG),var(--air))}
+.wNote{font-size:12px;color:var(--muted);margin-top:6px}.wNote b{color:var(--air)}
+.wAct{display:flex;gap:6px;margin-top:9px;flex-wrap:wrap}
+.wAct button{padding:6px 12px;border-radius:100px;border:1px solid var(--line);font-size:12.5px;font-weight:700;color:var(--bone)}
+.wAct button.go{background:var(--air);border-color:var(--air);color:var(--onair)}
+.wRow.done .wTop b{color:var(--muted);text-decoration:line-through;text-decoration-color:rgba(var(--airA),.6)}
+.wDoneH{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--sub);margin:14px 0 2px}
+.mMore{margin-top:6px}
+.mMore>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;padding:14px 4px;font-size:13.5px;font-weight:700;color:var(--muted)}
+.mMore>summary::-webkit-details-marker{display:none}
+.mMore>summary::after{content:'+';font-size:18px;color:var(--air)}
+.mMore[open]>summary::after{content:'−'}
+.mMore .mCard{margin-bottom:12px}
 .mCard{background:var(--surface);border-radius:18px;padding:16px 14px 14px}
 .mcHead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:0 2px 6px}
 .mcNow{font-family:var(--mono);font-size:15px;color:var(--bone)}
@@ -974,11 +1017,15 @@ html[data-theme="dark"] .sI.b{background:rgba(125,189,235,.14);color:#7DBDEB}
 
 <div id="paraTab" data-pg="para">
 <section class="mHero">
-  <div class="mhTop"><span class="eyebrow">Harcamadığın para</span><span class="mhDays" id="mDays"></span></div>
+  <div class="mhTop"><span class="eyebrow" id="mEye">Harcamadığın para</span><span class="mhDays" id="mDays"></span></div>
   <div class="mhV" id="mNom">₺0</div>
   <div class="mhRate" id="mRate"></div>
   <div class="mhGoal" id="mGoal"></div>
 </section>
+<section class="duo" id="mDuo" hidden></section>
+<section class="mSec" id="mUnitSec" hidden><div class="head"><span class="eyebrow">Bu parayla ikiniz</span></div><div class="pcard" id="mUnits"></div></section>
+<section class="mSec" id="mWishSec" hidden><div class="head"><span class="eyebrow">Hayal listemiz</span></div><div class="pcard" id="mWish"></div></section>
+<details class="mMore" id="mMore"><summary id="mMoreS">Faiz, enflasyon ve hesaba aktarma</summary>
 <section class="mCard">
   <div class="mcHead"><span class="eyebrow">Faizde dursaydı</span><b class="mcNow" id="mInt">₺0</b></div>
   <div class="mSeg" id="mSeg"><button data-m="real">Bugünün parasıyla</button><button data-m="nom">Nominal</button></div>
@@ -987,6 +1034,7 @@ html[data-theme="dark"] .sI.b{background:rgba(125,189,235,.14);color:#7DBDEB}
   <div class="mFoot" id="mFoot"></div>
 </section>
 <section class="mXfer" id="xferBox"></section>
+</details>
 </div>
 <div id="bodyTab" data-pg="vucut">
 <section class="bnSec">
@@ -1235,7 +1283,7 @@ const D=86400,H=3600,Y=365*D;
 // Veri servisi sabit: kendi Cloudflare Worker'ın. Ayarlardan girilmez.
 const WORKER_URL='https://sigara-birakma.utkun.workers.dev/';
 // Sürüm notu: sw.js'teki NOT ile aynı. Güncellemeden sonraki ilk açılışta bir kez gösterilir.
-const SURUM_NOTU={v:'v27',t:'Yeni: Biz bölümü (İlerleme sekmesinde). Birbirinize kilitli mektup yazın, sigarasız ilklerinizi albüme ekleyin, kriz anı için bir şarkı seçin. Yedekten dönünce Coda bağlantısı artık kopmuyor.'};
+const SURUM_NOTU={v:'v28',t:'Para sekmesi artık ikinizin: sigaraya gitmeyen paranız yan yana, bu parayla neler yapabileceğiniz ve ortak hayal listeniz. Faiz hesabı en altta duruyor.'};
 const AUTO_DEFAULTS={
   everyDays:7,
   hour:9,
@@ -1718,21 +1766,81 @@ function moneyTip(ev){
 }
 function moneyTipHide(){const c=$('mCur');if(c)c.style.display='none';$('mTip').hidden=true}
 
+
+/* ---------- Para: ikimize özel ----------
+ * Coda'nın birikimi: kendi günlük sigara parası x bıraktığından beri geçen gün (worker'dan gelir).
+ * Ortak cep = ikinizin toplamı eksi yapılan hayallerin fiyatı. Hayaller listedeki sırayla dolar. */
+function paraDuo(){const F=S.friend;if(!F.on||!(F.daily>0)||!F.quitAt)return null;
+  const dd=Math.max(0,(Date.now()-F.quitAt)/D/1000);return{fs:F.daily*dd,fd:F.daily,fdays:dd}}
+let uForm=null,wForm=false,wOpen=null;
+const U_SUG=['Akşam yemeği','Sinema','Kahve','Konser bileti','Hafta sonu kaçamağı'];
+function paraPot(nom){const d=paraDuo(),B=S.box,spent=(B.wishes||[]).filter(w=>w.doneAt).reduce((a,w)=>a+w.price,0);
+  return{tot:nom+(d?d.fs:0),spent,pot:Math.max(0,nom+(d?d.fs:0)-spent)}}
+function renderParaUs(nom,c){
+  const d=paraDuo(),B=S.box,F=S.friend,on=!!d&&B.linked!==false;
+  $('mDuo').hidden=!d;$('mUnitSec').hidden=!on;$('mWishSec').hidden=!on;
+  if(!d)return;
+  const me=nom,fr=d.fs,tot=me+fr||1,nm=F.name||'Arkadaşın',P=S.profile||{};
+  const card=(av,col,n,v,daily,days,cls)=>'<div class="duoC"><div class="duoH"><span class="duoAv" style="background:'+col+'">'+av+'</span><span class="duoN">'+esc(n)+'</span></div>'+
+    '<div class="duoV">'+TL(v)+'</div><div class="duoS">günde '+TL(daily)+' · '+Math.floor(days)+'. gün</div>'+
+    '<div class="duoBar"><i class="'+cls+'" style="width:'+(v/tot*100).toFixed(1)+'%"></i></div></div>';
+  $('mDuo').innerHTML=card(avHTML(P,F.myName||'Sen'),P.color||'#127A62','Sen',me,c,(Date.now()-S.quitAt)/D/1000,'')+card(esc(nm.slice(0,1).toLocaleUpperCase('tr-TR')),'#B9521F',nm,fr,d.fd,d.fdays,'c');
+  if(!on)return;
+  const {pot,spent}=paraPot(nom);
+  // bu parayla ikiniz
+  const U=B.units||[];let h='';
+  h+=U.map(u=>{const n=Math.floor(pot/u.price),r=(pot%u.price)/u.price;
+    return '<div class="uRow"><span class="uN">'+n+'</span><div class="uT"><b>'+esc(u.t)+'</b><small>'+TL(u.price)+' · sıradakine '+TL(u.price-pot%u.price)+'</small><div class="uMini"><i style="width:'+(r*100).toFixed(1)+'%"></i></div></div><button class="uX" data-u="'+u.id+'" aria-label="Kaldır">×</button></div>'}).join('');
+  if(uForm!==null)h+='<div class="uForm"><input class="bzIn" id="uT" maxlength="30" placeholder="Ne? örn. Akşam yemeği" value="'+esc(uForm)+'"><input class="bzIn" id="uP" inputmode="numeric" placeholder="₺ ikiniz"><button class="pBtn" id="uSave">Ekle</button></div>';
+  else if(U.length<8)h+=(U.length?'':'<div class="bzNote" style="margin:0 0 8px">Birlikte sık yaptığınız şeyleri ekleyin. Fiyatı ikiniz için yazın, biriken para kaç tanesine yettiğini göstersin.</div><div class="uChips">'+U_SUG.map(t=>'<button data-s="'+esc(t)+'">'+esc(t)+'</button>').join('')+'</div>')+'<button class="uAdd" id="uAdd">+ Kendin ekle</button>';
+  $('mUnits').innerHTML=h;
+  $('mUnits').querySelectorAll('.uX').forEach(b=>b.onclick=async()=>{try{await boxPost('unit',{op:'del',uid:b.dataset.u})}catch(e){toast(e.message)}});
+  $('mUnits').querySelectorAll('.uChips button').forEach(b=>b.onclick=()=>{uForm=b.dataset.s;renderParaUs(nom,c);$('uP').focus()});
+  if($('uAdd'))$('uAdd').onclick=()=>{uForm='';renderParaUs(nom,c);$('uT').focus()};
+  if($('uSave'))$('uSave').onclick=async()=>{const t=$('uT').value.trim(),pr=Math.round(parseFloat(String($('uP').value).replace(/\./g,'').replace(',','.')));
+    if(t.length<2||!(pr>=1)){toast('Adını ve fiyatını yaz');return}
+    try{uForm=null;await boxPost('unit',{op:'add',t,price:pr})}catch(e){toast(e.message)}renderMoney(true)};
+  // hayal listemiz
+  const W=B.wishes||[],open=W.filter(w=>!w.doneAt),done=W.filter(w=>w.doneAt);let left=pot;h='';
+  const daily=c+d.fd;
+  h+=open.map((w,i)=>{const fill=Math.min(w.price,left);left-=fill;const p=fill/w.price,need=w.price-fill,dd=daily>0?Math.ceil(need/daily):0;
+    let r='<div class="wRow" data-w="'+w.id+'"><div class="wTop"><b>'+esc(w.t)+'</b><span>'+TL(fill)+' / '+TL(w.price)+'</span></div><div class="wBar"><i style="width:'+(p*100).toFixed(1)+'%"></i></div>'+
+      '<div class="wNote">'+(p>=1?'<b>Hazır.</b> Yaptığınızda işaretleyin.':i===0||fill>0?'Bu hızla yaklaşık <b>'+dd+' gün</b> sonra':'Önceki hayaller dolunca sıra buna gelecek')+'</div>';
+    if(wOpen===w.id)r+='<div class="wAct">'+(p>=1?'<button class="go" data-a="done">Yaptık</button>':'<button data-a="done">Yaptık</button>')+(i>0?'<button data-a="up">Öne al</button>':'')+'<button data-a="del">Sil</button></div>';
+    return r+'</div>'}).join('');
+  if(!W.length)h+='<div class="bzNote" style="margin:0 0 4px">Birlikte yapmak istediğiniz şeyleri ekleyin: bir konser, bir tatil, bir yemek. Sigaraya gitmeyen para listeyi sırayla doldurur.</div>';
+  if(wForm)h+='<div class="uForm"><input class="bzIn" id="wT" maxlength="40" placeholder="Hayal, örn. Kapadokya"><input class="bzIn" id="wP" inputmode="numeric" placeholder="₺ tutar"><button class="pBtn" id="wSave">Ekle</button></div>';
+  else h+='<button class="uAdd" id="wAdd">+ Hayal ekle</button>';
+  if(done.length)h+='<div class="wDoneH">Yaptıklarımız · '+TL(spent)+'</div>'+done.sort((a,b)=>b.doneAt-a.doneAt).map(w=>'<div class="wRow done" data-w="'+w.id+'"><div class="wTop"><b>'+esc(w.t)+'</b><span>'+bzDate(w.doneAt)+'</span></div>'+(wOpen===w.id?'<div class="wAct"><button data-a="undo">Geri al</button><button data-a="del">Sil</button></div>':'')+'</div>').join('');
+  $('mWish').innerHTML=h;
+  $('mWish').querySelectorAll('.wRow').forEach(r=>r.onclick=async e=>{const a=e.target.dataset&&e.target.dataset.a,id=r.dataset.w;
+    if(!a){wOpen=wOpen===id?null:id;renderParaUs(nom,c);return}
+    if(a==='del'&&!confirm('Bu hayal listeden silinsin mi?'))return;
+    try{wOpen=null;await boxPost('wish',{op:a,wid:id});if(a==='done')toast('Bir hayal daha gerçek oldu')}catch(err){toast(err.message)}renderMoney(true)});
+  if($('wAdd'))$('wAdd').onclick=()=>{wForm=true;renderParaUs(nom,c);$('wT').focus()};
+  if($('wSave'))$('wSave').onclick=async()=>{const t=$('wT').value.trim(),pr=Math.round(parseFloat(String($('wP').value).replace(/\./g,'').replace(',','.')));
+    if(t.length<2||!(pr>=1)){toast('Adını ve tutarını yaz');return}
+    try{wForm=false;await boxPost('wish',{op:'add',t,price:pr})}catch(e){toast(e.message)}renderMoney(true)};
+}
+
 function renderMoney(force){
   const root=$('paraTab');if(!root)return;
   if(!force&&!root.classList.contains('on'))return;
   const sec=Math.max(0,(Date.now()-S.quitAt)/1000),days=sec/D;
-  const key=[Math.floor(sec/60),S.quitAt,S.perDay,S.packPrice,S.rate,S.noInterest,S.infl,S.goalAmount,S.goalName,S.transfers.length,mSpanY,S.moneyNominal].join('|');
+  const key=[Math.floor(sec/60),S.quitAt,S.perDay,S.packPrice,S.rate,S.noInterest,S.infl,S.goalAmount,S.goalName,S.transfers.length,mSpanY,S.moneyNominal,S.friend.on,S.friend.daily,S.friend.quitAt,S.box.linked].join('|');
   if(!force&&key===moneyKey)return;moneyKey=key;
   const c0=S.perDay/20*S.packPrice,nom=spentNom(),c=days>0?nom/days:c0,wint=fv(c,days,S.rate,S.noInterest);
+  const duo=paraDuo(),hv=duo?nom+duo.fs:nom;
   // büyük sayı
   if(force&&nom>0){
     cancelAnimationFrame(heroAnim);const t0=performance.now();
-    (function step(t){const k=Math.min(1,(t-t0)/900),e=1-Math.pow(1-k,3);$('mNom').innerHTML=heroMoney(nom*e);if(k<1)heroAnim=requestAnimationFrame(step)})(t0);
-  }else $('mNom').innerHTML=heroMoney(nom);
+    (function step(t){const k=Math.min(1,(t-t0)/900),e=1-Math.pow(1-k,3);$('mNom').innerHTML=heroMoney(hv*e);if(k<1)heroAnim=requestAnimationFrame(step)})(t0);
+  }else $('mNom').innerHTML=heroMoney(hv);
+  $('mEye').textContent=duo?'Sigaraya gitmeyen paramız':'Harcamadığın para';
   const packs=days*S.perDay/20;
-  $('mDays').textContent=Math.floor(days)+' gün · '+T(packs)+' paket';
-  $('mRate').innerHTML='<span>günde <b>'+TL(c)+'</b></span><span>ayda <b>'+TLc(c*30.44)+'</b></span><span>yılda <b>'+TLc(c*365)+'</b></span>';
+  const cc=duo?c+duo.fd:c;
+  $('mDays').textContent=duo?'ikinizin':Math.floor(days)+' gün · '+T(packs)+' paket';
+  $('mRate').innerHTML='<span>günde <b>'+TL(cc)+'</b></span><span>ayda <b>'+TLc(cc*30.44)+'</b></span><span>yılda <b>'+TLc(cc*365)+'</b></span>';
   // hedef
   const gb=$('mGoal');
   if(S.goalAmount>0){
@@ -1740,7 +1848,7 @@ function renderMoney(force){
     gb.innerHTML='<div class="gTop"><b>'+esc(S.goalName||'Hedef')+'</b><span>'+TLc(nom)+' / '+TLc(S.goalAmount)+'</span></div>'+
       '<div class="gBar"><i style="width:'+(p*100).toFixed(1)+'%"></i></div>'+
       '<div class="gNote">'+(p>=1?'<b>Ulaştın.</b> Al gitsin.':'%'+Math.floor(p*100)+' · bu hızla <b>'+left+' gün</b> sonra')+'</div>';
-  }else gb.innerHTML='<button class="gAdd" id="gAdd">+ Biriktirdiğin bir şey ekle</button>';
+  }else gb.innerHTML=duo?'':'<button class="gAdd" id="gAdd">+ Biriktirdiğin bir şey ekle</button>';
   if($('gAdd'))$('gAdd').onclick=()=>{go('ayarlar');$('sec-para').open=true;setTimeout(()=>{$('gn').scrollIntoView({block:'center'});$('gn').focus()},80)};
   // faiz kartı
   $('mInt').textContent=TL(wint);
@@ -1766,6 +1874,7 @@ function renderMoney(force){
     const amt=Math.max(0,parseFloat(String(v).replace(',','.'))||0);if(amt<=0)return;
     S.transfers.unshift({at:Date.now(),amount:amt});await save();toast('Aktarım kaydedildi');
   };
+  renderParaUs(nom,c);
   if(force){root.classList.add('pre');void root.offsetWidth;requestAnimationFrame(()=>requestAnimationFrame(()=>root.classList.remove('pre')))}
 }
 {const w=$('mChart');
@@ -1955,7 +2064,7 @@ function notify(t,b){try{if(window.Notification&&Notification.permission==='gran
 
 function migrate(){
  S.auto=Object.assign({},AUTO_DEFAULTS,S.auto||{});
- S.box=Object.assign({rec:[],sent:[],fm:{},ff:{},cm:[],cf:[],songMe:null,songFr:null,linked:false,lastFetch:0},S.box||{});
+ S.box=Object.assign({rec:[],sent:[],fm:{},ff:{},cm:[],cf:[],songMe:null,songFr:null,wishes:[],units:[],linked:false,lastFetch:0},S.box||{});
  // kilit sistemi öncesinden kalan kayıt: fiyat ve faiz kaynakları güvenilmez, elle girilen korunsun
  if(!S.auto.locks)S.auto.locks={price:true,deposit:true};
  // v8: worker adresi sabitlendi, faiz ve TÜFE serileri düzeltildi. Bir kerelik:
@@ -2224,18 +2333,18 @@ function boxApply(j){const B=S.box,v=j.box;if(!v)return;if('linked' in j)B.linke
   for(const l of v.received){const o=m.get(l.id);if(l.openedAt||!o||!o.openedAt)m.set(l.id,Object.assign({},o||{},l))}
   B.rec=[...m.values()].sort((a,b)=>b.at-a.at);
   const sm=new Map((B.sent||[]).map(l=>[l.id,l]));for(const l of v.sent)sm.set(l.id,Object.assign({},sm.get(l.id)||{},l));B.sent=[...sm.values()].sort((a,b)=>b.at-a.at);
-  B.fm=v.firstsMe||{};B.ff=v.firstsFr||{};B.cm=v.customMe||[];B.cf=v.customFr||[];B.songMe=v.songMe;B.songFr=v.songFr}
+  B.fm=v.firstsMe||{};B.ff=v.firstsFr||{};B.cm=v.customMe||[];B.cf=v.customFr||[];B.songMe=v.songMe;B.songFr=v.songFr;B.wishes=v.wishes||[];B.units=v.units||[]}
 async function boxFetch(force){
   const B=S.box;if(!navigator.onLine||!S.sk||!S.devId)return;
   if(!S.friend.on&&!B.linked&&!(B.rec.length||B.sent.length))return;
   if(!force&&Date.now()-(B.lastFetch||0)<5*60e3)return;
   B.lastFetch=Date.now();
   try{const r=await fetch(WORKER_URL+'box?id='+S.devId,{cache:'no-store',headers:{'X-Nefes-Key':S.sk}});const j=await r.json();if(!j.ok)return;
-    boxApply(j);await DB.set(S);renderBiz();if($('bizSheet').classList.contains('open'))renderBizSheet();
+    boxApply(j);await DB.set(S);renderBiz();if($('bizSheet').classList.contains('open'))renderBizSheet();if($('paraTab').classList.contains('on')&&!uForm&&uForm!==''&&!wForm)renderMoney(true);
     if(j.opened&&j.opened.length){const l=B.rec.find(x=>x.id===j.opened[0]);if(l){toast(abl(bzFrName())+' '+l.n+'. gün mektubu açıldı');openBiz('mektup')}}
   }catch(e){}
 }
-async function boxPost(path,body){const j=await postJSON('box/'+path,Object.assign({id:S.devId},body));boxApply(j);await DB.set(S);renderBiz();return j}
+async function boxPost(path,body){const j=await postJSON('box/'+path,Object.assign({id:S.devId},body));boxApply(j);await DB.set(S);renderBiz();if($('paraTab').classList.contains('on'))renderMoney(true);return j}
 function renderBiz(){
   const sec=$('bizSec');if(!sec)return;const B=S.box,F=S.friend;
   const show=F.on||B.rec.length||B.sent.length;sec.hidden=!show;if(!show)return;
@@ -3802,10 +3911,10 @@ function renderFriendBox(force){
 $('frChip').onclick=()=>{if(frInCrisis())friendSupport();else go('ilerleme')};
 // yeni service worker devreye girince sürümünü sunucuya bildir (yeni bildirim biçimi için)
 if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('controllerchange',()=>setTimeout(()=>{if(S.onboarded)syncDevice(false)},1500));
-addEventListener('hashchange',()=>{const g=location.hash.slice(1);if(!S.onboarded||!['arkadas','destek','tebrik','biz'].includes(g))return;
-  history.replaceState(null,'',location.pathname);if(g==='biz'){go('ilerleme');openBiz()}else if(g==='arkadas'){go('ilerleme');friendFetch(true)}else goFriend(g)});
+addEventListener('hashchange',()=>{const g=location.hash.slice(1);if(!S.onboarded||!['arkadas','destek','tebrik','biz','para'].includes(g))return;
+  history.replaceState(null,'',location.pathname);if(g==='para'){go('para');boxFetch(true)}else if(g==='biz'){go('ilerleme');openBiz()}else if(g==='arkadas'){go('ilerleme');friendFetch(true)}else goFriend(g)});
 if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',e=>{const g=e.data&&e.data.go;
-  if(g==='biz'){go('ilerleme');openBiz()}else if(g==='arkadas'){go('ilerleme');friendFetch(true)}else if(g==='destek'||g==='tebrik')goFriend(g)});
+  if(g==='para'){go('para');boxFetch(true)}else if(g==='biz'){go('ilerleme');openBiz()}else if(g==='arkadas'){go('ilerleme');friendFetch(true)}else if(g==='destek'||g==='tebrik')goFriend(g)});
 
 $('logToggle').onclick=()=>{showLog=!showLog;renderSettings(true)};
 $('tlClear').onclick=()=>{sysFilter=null;renderBody(false)};
@@ -3843,7 +3952,8 @@ $('wipe').onclick=async()=>{if(confirm('Tüm kayıt silinecek ve kurulum ekranı
     syncDevice(false);
     cloudBackup(false);friendFetch(true);renderFriendUI();
     renderBiz();
-    if(location.hash==='#biz'){go('ilerleme');history.replaceState(null,'',location.pathname);openBiz()}
+    if(location.hash==='#para'){go('para');history.replaceState(null,'',location.pathname);boxFetch(true)}
+    else if(location.hash==='#biz'){go('ilerleme');history.replaceState(null,'',location.pathname);openBiz()}
     else if(location.hash==='#arkadas'){go('ilerleme');history.replaceState(null,'',location.pathname)}
     else if(location.hash==='#destek'||location.hash==='#tebrik'){const g=location.hash.slice(1);history.replaceState(null,'',location.pathname);goFriend(g)}
     // kurulumu bitmiş biri bu notu görmediyse güncelleme gelmiş demektir (yeni kurulum finish() içinde işaretlenir)
