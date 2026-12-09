@@ -15,10 +15,10 @@
  * SÜRÜM NUMARASI: nefes.html'i her güncellediğinde bu sayıyı artır.
  * Artırmazsan telefonlar eski sürümü göstermeye devam edebilir.
  */
-const SURUM = 'nefes-v28';
+const SURUM = 'nefes-v29';
 // Sürüm notu: worker bu satırı okuyup abonelere "Nefes güncellendi" bildirimi
 // gönderiyor. Her güncellemede SURUM'u artır ve buraya kısa bir not yaz.
-const NOT = 'Para sekmesi artık ikinizin: yan yana birikiminiz, bu parayla neler yapabileceğiniz ve ortak hayal listeniz.';
+const NOT = 'Ayarlar Arkadaş bölümünde yeni düğme: İkimizi birlikte sıfırla.';
 
 const KABUK = [
   './',

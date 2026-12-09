@@ -936,6 +936,14 @@ html[data-theme="dark"] .sI.b{background:rgba(125,189,235,.14);color:#7DBDEB}
 .bzLtrIn small{display:block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--air);margin-bottom:12px}
 .bzLtrIn .bzLt{font-size:18px;line-height:1.6;color:var(--bone)}
 .bzLtrIn button{margin-top:22px;width:100%;padding:13px;border-radius:100px;background:var(--air);color:var(--onair);font-weight:800;font-size:15px}
+.jrBox{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.jrBox .pBtn{margin-top:0}
+.jrOpts{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.jrOpts button{padding:8px 12px;border-radius:100px;border:1px solid var(--line);font-size:13.5px;font-weight:600;color:var(--bone)}
+.jrOpts button.on{border-color:var(--air);background:rgba(var(--airA),.14);color:var(--air)}
+.jrTx{font-size:13px;line-height:1.5;color:var(--muted);margin:8px 0 10px}
+.jrTx b{color:var(--bone)}
+.jrGo{width:100%;padding:13px;border-radius:100px;background:var(--ember);color:#fff;font-weight:800;font-size:14.5px}
 .pfF{display:block;padding:10px 0;border-bottom:1px solid var(--line)}
 .pfF span{display:block;font-size:12px;font-weight:700;color:var(--muted)}
 .pfF input{width:100%;margin-top:4px;border:none;background:none;padding:0;font-size:16px;font-weight:700;color:var(--bone)}
@@ -1283,7 +1291,7 @@ const D=86400,H=3600,Y=365*D;
 // Veri servisi sabit: kendi Cloudflare Worker'ın. Ayarlardan girilmez.
 const WORKER_URL='https://sigara-birakma.utkun.workers.dev/';
 // Sürüm notu: sw.js'teki NOT ile aynı. Güncellemeden sonraki ilk açılışta bir kez gösterilir.
-const SURUM_NOTU={v:'v28',t:'Para sekmesi artık ikinizin: sigaraya gitmeyen paranız yan yana, bu parayla neler yapabileceğiniz ve ortak hayal listeniz. Faiz hesabı en altta duruyor.'};
+const SURUM_NOTU={v:'v29',t:'Ayarlar > Arkadaş bölümünde yeni düğme: İkimizi birlikte sıfırla. Tek basışta ikinizin sayacı aynı andan başlar.'};
 const AUTO_DEFAULTS={
   everyDays:7,
   hour:9,
@@ -3043,7 +3051,7 @@ function renderSettings(force){
     const t=new Date(l.at).toLocaleString('tr-TR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
     const det=l.type==='won'?[l.trigger,l.reason,l.intensity?l.intensity+'/5':null,l.dur>=1e3?fmtMs(l.dur):null].filter(Boolean).join(' · '):'';
     return '<li><span class="when">'+t+'</span><span class="what '+(l.type==='won'?'won':'fell')+'">'+
-      (l.type==='won'?'Kriz atlatıldı':l.type==='slip'?'Bir sigara içildi, seri sürdü':'Sayaç sıfırlandı')+(det?'<br><small>'+esc(det)+'</small>':'')+'</span>'+
+      (l.type==='won'?'Kriz atlatıldı':l.type==='slip'?'Bir sigara içildi, seri sürdü':l.joint?'Birlikte yeniden başladınız':'Sayaç sıfırlandı')+(det?'<br><small>'+esc(det)+'</small>':'')+'</span>'+
       (l.type!=='reset'?'<button class="del" data-at="'+l.at+'" aria-label="Bu kaydı sil">×</button>':'')+'</li>';
   }).join('');
   document.querySelectorAll('#log .del').forEach(b=>b.onclick=async()=>{
@@ -3637,6 +3645,52 @@ function renderCloudBox(){
 /* ---------- Arkadaş modu ---------- */
 const frDays=()=>S.friend.quitAt?Math.max(0,Math.floor((Date.now()-S.friend.quitAt)/D/1000)):0;
 const frInCrisis=()=>S.friend.on&&S.friend.crisisAt&&Date.now()-S.friend.crisisAt<30*60e3&&!(S.friend.wonAt>S.friend.crisisAt);
+
+/* ---------- İkimizi birlikte sıfırla ----------
+ * Tek basışta iki sayaç: bu telefonda hemen, arkadaşın telefonunda bir sonraki okumada (bildirim de gider).
+ * 8 saniye içinde geri alınabilir. En uzun seriler rekor olarak kalır. */
+let jrOpen=false,jrMode='simdi';
+function jrAt(){const n=new Date();if(jrMode==='gece'){n.setHours(0,0,0,0);return n.getTime()}
+  if(jrMode==='ozel'){const v=$('jrCustom')&&$('jrCustom').value;const t=v?new Date(v).getTime():NaN;return t}
+  return Date.now()}
+function jrFmt(t){return new Date(t).toLocaleString('tr-TR',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})}
+function renderJointReset(){const box=$('jrBox');if(!box)return;const nm=S.friend.name||'Arkadaşın';
+  if(!jrOpen){box.innerHTML='<button class="pBtn sec" id="jrOpenB">İkimizi birlikte sıfırla</button>';$('jrOpenB').onclick=()=>{jrOpen=true;renderJointReset()};return}
+  const pad=x=>String(x).padStart(2,'0'),loc=t=>{const d=new Date(t);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'T'+pad(d.getHours())+':'+pad(d.getMinutes())};
+  box.innerHTML='<div class="jrOpts" id="jrOpts">'+[['simdi','Şimdi'],['gece','Bugün 00:00'],['ozel','Başka bir saat']].map(o=>'<button data-m="'+o[0]+'"'+(jrMode===o[0]?' class="on"':'')+'>'+o[1]+'</button>').join('')+'</div>'+
+    (jrMode==='ozel'?'<input class="bzIn" type="datetime-local" id="jrCustom" min="'+loc(Date.now()-7*864e5)+'" max="'+loc(Date.now())+'" value="'+loc(Date.now()-3600e3)+'">':'')+
+    '<div class="jrTx" id="jrTx"></div><button class="jrGo" id="jrGo">İkimizi sıfırla</button><button class="pBtn sec" id="jrCancel">Vazgeç</button>';
+  const upd=()=>{const t=jrAt();$('jrTx').innerHTML=isFinite(t)?'Senin ve <b>'+esc(gen(nm))+'</b> sayacı <b>'+jrFmt(t)+'</b> anından başlar. '+esc(nm)+' hemen bildirim alır. En uzun serileriniz rekor olarak kalır, madalyalar yeni sayaçla yeniden açılır.':'Bir saat seç.'};upd();
+  $('jrOpts').onclick=e=>{const m=e.target.dataset&&e.target.dataset.m;if(!m)return;jrMode=m;renderJointReset()};
+  if($('jrCustom'))$('jrCustom').onchange=upd;
+  $('jrCancel').onclick=()=>{jrOpen=false;renderJointReset()};
+  $('jrGo').onclick=jointReset}
+function applyReset(at,joint){
+  const prev={quitAt:S.quitAt,best:S.best,notifIdx:S.notifIdx,lastSeenAt:S.lastSeenAt},streak=Date.now()-S.quitAt;
+  if(streak>=D*1000)S.best=Math.max(S.best,streak);
+  const entry={at:Date.now(),type:'reset',joint:!!joint,from:at};S.log.unshift(entry);S.quitAt=at;S.notifIdx=-1;return{prev,entry}}
+async function jointReset(){
+  const at=jrAt(),now=Date.now();
+  if(!isFinite(at)||at>now+60e3||at<now-7*864e5){toast('Son 7 gün içinde bir saat seç');return}
+  if(!navigator.onLine){toast('İnternet yok, ikinizi birlikte sıfırlamak için bağlantı gerekli');return}
+  const b=$('jrGo');b.disabled=true;let j;
+  try{j=await postJSON('friend/reset',{id:S.devId,at})}catch(e){toast(e.message);b.disabled=false;return}
+  const {prev,entry}=applyReset(at,true);stopCrave();await save();syncDevice(true);jrOpen=false;renderJointReset();
+  const nm=S.friend.name||'Arkadaşın';
+  showUndo('İkinizin sayacı '+jrFmt(at)+' anından başladı. '+dat(nm)+' haber verildi.',async()=>{
+    try{await postJSON('friend/reset',{id:S.devId,undo:true,rid:j.rid})}catch(e){toast('Geri alınamadı: '+e.message);return}
+    Object.assign(S,prev);S.log=S.log.filter(l=>l!==entry);await save();syncDevice(true);toast('Geri alındı')});
+}
+// arkadaş ikimizi sıfırladıysa bu telefonda uygula (ya da geri aldıysa geri çevir)
+async function handleJointReset(r){
+  if(!r||!r.id)return;S.jr=S.jr||{};
+  if(r.cancelled){if(S.jr.id===r.id&&S.jr.prev&&!S.jr.undone){Object.assign(S,S.jr.prev);S.log=S.log.filter(l=>l.at!==S.jr.entryAt);S.jr.undone=true;await save();syncDevice(true);toast((r.name||'Arkadaşın')+' sıfırlamayı geri aldı')}return}
+  if(S.jr.id===r.id)return;
+  const {prev,entry}=applyReset(r.at,true);S.jr={id:r.id,prev,entryAt:entry.at};await save();syncDevice(true);
+  mPopB=null;$('mPopMed').innerHTML='';$('mPopT').textContent='Birlikte yeniden başladınız';
+  $('mPopS').textContent=(r.name||'Arkadaşın')+' ikinizin sayacını '+jrFmt(r.at)+' anından başlattı. Rekorların duruyor. Yan yana, sıfırdan.';
+  $('mPopShare').hidden=true;$('mPop').classList.add('on');$('mPop').setAttribute('aria-hidden','false')}
+
 async function friendFetch(force){
   if(!navigator.onLine||!(S.friend.on||S.friend.invite))return;
   const gap=S.friend.on?4*60e3:20e3;
@@ -3648,6 +3702,7 @@ async function friendFetch(force){
     let r;try{r=await fetch(WORKER_URL+'friend?id='+S.devId,{cache:'no-store',headers:{'X-Nefes-Key':S.sk}})}
     catch(e){r=await fetch(WORKER_URL+'friend?id='+S.devId,{cache:'no-store'})}const j=await r.json();
     if(!j.ok)return;
+    if(j.reset)await handleJointReset(j.reset);
     if(j.friend){const was=S.friend.on,pS=S.friend.supportAt||0,pC=S.friend.cheerAt||0;Object.assign(S.friend,{on:true,name:j.friend.name,quitAt:j.friend.quitAt,crisisAt:j.friend.crisisAt,wonAt:j.friend.wonAt,supportAt:j.friend.supportAt,
         supportText:j.friend.supportText||'',cheerAt:j.friend.cheerAt||0,cheerText:j.friend.cheerText||'',wonInfo:j.friend.wonInfo||null,daily:+j.friend.daily||0,push:j.friend.push,invite:'',err:'',missAt:0});
       if(j.friend.supportText&&j.friend.supportAt>pS)msgLog('in',j.friend.supportText,j.friend.supportAt);
@@ -3886,7 +3941,9 @@ function renderFriendBox(force){
       '<label class="tgl"><input type="checkbox" id="frRecv"'+(S.push.friend!==false?' checked':'')+'><span><b>O zorlanınca bana haber ver</b><small>'+(S.push.on?'Bildirim olarak gelir':'Önce yukarıdan bildirimleri aç')+'</small></span></label>'+
       '<div class="frForm"><input type="tel" id="frWa" inputmode="tel" autocomplete="off" maxlength="20" placeholder="'+esc(F.name)+' WhatsApp numarası (isteğe bağlı)" value="'+esc(F.wa||'')+'"></div>'+
       '<div class="pStat">Sadece bu telefonda saklanır. Kriz ekranındaki "Yaz" mesajı doğrudan onun sohbetine gider.</div>'+err+
+      '<div class="jrBox" id="jrBox"></div>'+
       '<div class="pActs"><button id="frLeave">Bağlantıyı kaldır</button></div>';
+    renderJointReset();
     $('frNotify').onchange=async e=>{S.friend.notify=e.target.checked;await DB.set(S)};
     $('frRecv').onchange=async e=>{S.push.friend=e.target.checked;S.push.lastHash='';await DB.set(S);syncDevice(true)};
     $('frWa').onchange=async e=>{const v=e.target.value.trim();
