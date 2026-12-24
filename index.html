@@ -1291,7 +1291,7 @@ const D=86400,H=3600,Y=365*D;
 // Veri servisi sabit: kendi Cloudflare Worker'ın. Ayarlardan girilmez.
 const WORKER_URL='https://sigara-birakma.utkun.workers.dev/';
 // Sürüm notu: sw.js'teki NOT ile aynı. Güncellemeden sonraki ilk açılışta bir kez gösterilir.
-const SURUM_NOTU={v:'v29',t:'Ayarlar > Arkadaş bölümünde yeni düğme: İkimizi birlikte sıfırla. Tek basışta ikinizin sayacı aynı andan başlar.'};
+const SURUM_NOTU={v:'v30',t:'Birlikte sıfırlayınca 20 dk, 2 saat gibi bildirimler artık ikinize de geliyor. Uygulamayı açmayı beklemiyor.'};
 const AUTO_DEFAULTS={
   everyDays:7,
   hour:9,
@@ -3077,18 +3077,21 @@ function riskWindow(){
 }
 function devState(){return {quitAt:S.quitAt,perDay:S.perDay,packPrice:S.packPrice,rate:S.rate,infl:S.infl,noInterest:S.noInterest,goalName:S.goalName,goalAmount:S.goalAmount}}
 // önümüzdeki bildirimler: sağlık eşikleri, günlük özet, zor saatten önce
+// Vücut eşikleri ve madalyalar: q anından başlayan sayaç için, now'dan sonrakiler.
+// Birlikte sıfırlamada arkadaşın telefonu için de bu liste gönderilir (metinler iki kişide aynı).
+function msPlan(q,now,badge){
+  const out=[],g=new Map();MS.forEach(m=>{const at=q+m[0]*1000;if(at>now){if(!g.has(at))g.set(at,[m[1],[]]);g.get(at)[1].push(m[3])}});
+  // Madalya aynı ana denk geliyorsa başlık madalyayı söyler, ayrı bildirim gitmez
+  g.forEach(([lbl,tx],at)=>{const tm=TIME_MEDALS.find(t=>q+t[0]*1000===at);
+    out.push({at,title:'Nefes · '+(tm?tm[2]+' madalyası':lbl),body:tx.join(' ').slice(0,420),tag:'ms',badge:badge?Math.floor((at-q)/D/1000):undefined})});
+  // Vücut adımına denk gelmeyen madalyalar (1 günden uzun olanlar: 50 gün, 100 gün, 4 ay...)
+  TIME_MEDALS.forEach(t=>{const at=q+t[0]*1000;if(t[0]>=D&&at>now&&!g.has(at))
+    out.push({at,title:'Nefes · '+t[2]+' madalyası',body:TIERS[t[3]]+' madalya senin. Madalya yolunda sıradakini görebilirsin.',tag:'ms',badge:badge?Math.floor(t[0]/D):undefined})});
+  return out.sort((a,b)=>a.at-b.at)}
 function buildSchedule(){
   const out=[],now=Date.now()+60e3,q=S.quitAt,P=S.push,c=S.perDay/20*S.packPrice,mOff=spentNom()-c*Math.max(0,(Date.now()-q)/864e5),sN=slipN();
   const near=(at,gap)=>out.some(x=>Math.abs(x.at-at)<gap);
-  if(P.ms){
-    const g=new Map();MS.forEach(m=>{const at=q+m[0]*1000;if(at>now){if(!g.has(at))g.set(at,[m[1],[]]);g.get(at)[1].push(m[3])}});
-    // Madalya aynı ana denk geliyorsa başlık madalyayı söyler, ayrı bildirim gitmez
-    g.forEach(([lbl,tx],at)=>{const tm=TIME_MEDALS.find(t=>q+t[0]*1000===at);
-      out.push({at,title:'Nefes · '+(tm?tm[2]+' madalyası':lbl),body:tx.join(' ').slice(0,420),tag:'ms',badge:P.badge!==false?Math.floor((at-q)/D/1000):undefined})});
-    // Vücut adımına denk gelmeyen madalyalar (1 günden uzun olanlar: 50 gün, 100 gün, 4 ay...)
-    TIME_MEDALS.forEach(t=>{const at=q+t[0]*1000;if(t[0]>=D&&at>now&&!g.has(at))
-      out.push({at,title:'Nefes · '+t[2]+' madalyası',body:TIERS[t[3]]+' madalya senin. Madalya yolunda sıradakini görebilirsin.',tag:'ms',badge:P.badge!==false?Math.floor(t[0]/D):undefined})});
-  }
+  if(P.ms)out.push(...msPlan(q,now,P.badge!==false));
   if(P.daily){
     for(let k=0;k<45;k++){
       const d=new Date();d.setDate(d.getDate()+k);d.setHours(P.hour,0,0,0);const at=d.getTime();
@@ -3141,7 +3144,8 @@ async function syncDevice(force){
       if(!sub){S.push.on=false;S.push.lastErr='Telefon bildirim aboneliğini silmiş. Bildirimleri yeniden aç.';await DB.set(S);renderSettings(true);return}
       push={sub:sub.toJSON(),swv,key:S.push.key,upd:S.push.upd!==false,friend:S.push.friend!==false,schedule:buildSchedule()};
     }
-    const j=await postJSON('sync',{id:S.devId,state:devState(),push,profile:{name:S.friend.myName||''}});
+    // jr: en son uygulanan birlikte sıfırlama. Sunucu, henüz uygulanmamış bir sıfırlama varken eski planı kabul etmez.
+    const j=await postJSON('sync',{id:S.devId,state:devState(),push,jr:S.jr&&S.jr.id&&!S.jr.undone?S.jr.id:'',profile:{name:S.friend.myName||''}});
     S.push.lastSync=Date.now();S.push.lastHash=hash;S.push.lastErr='';S.push.count=j.scheduled||0;
     // worker'ın anahtarı değiştiyse eski abonelik çalışmaz: yenisiyle abone ol
     if(S.push.on&&j.publicKey&&j.publicKey!==S.push.key){
@@ -3660,7 +3664,8 @@ function renderJointReset(){const box=$('jrBox');if(!box)return;const nm=S.frien
   box.innerHTML='<div class="jrOpts" id="jrOpts">'+[['simdi','Şimdi'],['gece','Bugün 00:00'],['ozel','Başka bir saat']].map(o=>'<button data-m="'+o[0]+'"'+(jrMode===o[0]?' class="on"':'')+'>'+o[1]+'</button>').join('')+'</div>'+
     (jrMode==='ozel'?'<input class="bzIn" type="datetime-local" id="jrCustom" min="'+loc(Date.now()-7*864e5)+'" max="'+loc(Date.now())+'" value="'+loc(Date.now()-3600e3)+'">':'')+
     '<div class="jrTx" id="jrTx"></div><button class="jrGo" id="jrGo">İkimizi sıfırla</button><button class="pBtn sec" id="jrCancel">Vazgeç</button>';
-  const upd=()=>{const t=jrAt();$('jrTx').innerHTML=isFinite(t)?'Senin ve <b>'+esc(gen(nm))+'</b> sayacı <b>'+jrFmt(t)+'</b> anından başlar. '+esc(nm)+' hemen bildirim alır. En uzun serileriniz rekor olarak kalır, madalyalar yeni sayaçla yeniden açılır.':'Bir saat seç.'};upd();
+  const nxt=t=>{const x=msPlan(t,Date.now()+60e3)[0];return x?' İkinize de ilk bildirim: <b>'+esc(x.title.replace('Nefes · ',''))+'</b>, '+jrFmt(x.at)+' civarı.':''};
+  const upd=()=>{const t=jrAt();$('jrTx').innerHTML=isFinite(t)?'Senin ve <b>'+esc(gen(nm))+'</b> sayacı <b>'+jrFmt(t)+'</b> anından başlar. '+esc(nm)+' hemen haber alır.'+nxt(t)+' En uzun serileriniz rekor olarak kalır, madalyalar yeni sayaçla yeniden açılır.':'Bir saat seç.'};upd();
   $('jrOpts').onclick=e=>{const m=e.target.dataset&&e.target.dataset.m;if(!m)return;jrMode=m;renderJointReset()};
   if($('jrCustom'))$('jrCustom').onchange=upd;
   $('jrCancel').onclick=()=>{jrOpen=false;renderJointReset()};
@@ -3674,18 +3679,20 @@ async function jointReset(){
   if(!isFinite(at)||at>now+60e3||at<now-7*864e5){toast('Son 7 gün içinde bir saat seç');return}
   if(!navigator.onLine){toast('İnternet yok, ikinizi birlikte sıfırlamak için bağlantı gerekli');return}
   const b=$('jrGo');b.disabled=true;let j;
-  try{j=await postJSON('friend/reset',{id:S.devId,at})}catch(e){toast(e.message);b.disabled=false;return}
-  const {prev,entry}=applyReset(at,true);stopCrave();await save();syncDevice(true);jrOpen=false;renderJointReset();
+  try{j=await postJSON('friend/reset',{id:S.devId,at,plan:msPlan(at,now,true)})}catch(e){toast(e.message);b.disabled=false;return}
+  const {prev,entry}=applyReset(at,true),fq=S.friend.quitAt;S.friend.quitAt=at;stopCrave();await save();syncDevice(true);jrOpen=false;renderJointReset();
   const nm=S.friend.name||'Arkadaşın';
-  showUndo('İkinizin sayacı '+jrFmt(at)+' anından başladı. '+dat(nm)+' haber verildi.',async()=>{
+  showUndo('İkinizin sayacı '+jrFmt(at)+' anından başladı. '+(j.sent===false?gen(nm)+' bildirimleri kapalı, uygulamayı açınca görecek.':dat(nm)+' haber verildi.'),async()=>{
     try{await postJSON('friend/reset',{id:S.devId,undo:true,rid:j.rid})}catch(e){toast('Geri alınamadı: '+e.message);return}
-    Object.assign(S,prev);S.log=S.log.filter(l=>l!==entry);await save();syncDevice(true);toast('Geri alındı')});
+    Object.assign(S,prev);S.friend.quitAt=fq;S.log=S.log.filter(l=>l!==entry);await save();syncDevice(true);toast('Geri alındı')});
 }
 // arkadaş ikimizi sıfırladıysa bu telefonda uygula (ya da geri aldıysa geri çevir)
 async function handleJointReset(r){
   if(!r||!r.id)return;S.jr=S.jr||{};
   if(r.cancelled){if(S.jr.id===r.id&&S.jr.prev&&!S.jr.undone){Object.assign(S,S.jr.prev);S.log=S.log.filter(l=>l.at!==S.jr.entryAt);S.jr.undone=true;await save();syncDevice(true);toast((r.name||'Arkadaşın')+' sıfırlamayı geri aldı')}return}
   if(S.jr.id===r.id)return;
+  // bu telefonda ondan sonra yapılmış bir sıfırlama varsa yenisi geçerlidir, eskisi sayacı geri çekmesin
+  if(S.log.some(l=>l.type==='reset'&&l.at>r.t)){S.jr={id:r.id};await DB.set(S);syncDevice(true);return}
   const {prev,entry}=applyReset(r.at,true);S.jr={id:r.id,prev,entryAt:entry.at};await save();syncDevice(true);
   mPopB=null;$('mPopMed').innerHTML='';$('mPopT').textContent='Birlikte yeniden başladınız';
   $('mPopS').textContent=(r.name||'Arkadaşın')+' ikinizin sayacını '+jrFmt(r.at)+' anından başlattı. Rekorların duruyor. Yan yana, sıfırdan.';
