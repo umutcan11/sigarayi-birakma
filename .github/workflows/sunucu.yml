@@ -1,0 +1,72 @@
+# Nefes sunucusunu (Cloudflare Worker) bilgisayar gerekmeden yükler.
+# worker/worker.js değişince kendiliğinden çalışır. Elle de başlatılabilir.
+# CLOUDFLARE_API_TOKEN deponun gizli değişkenidir, burada ve kayıtlarda görünmez.
+name: Sunucuyu yükle
+on:
+  push:
+    branches: [main]
+    paths: ['worker/worker.js']
+  workflow_dispatch:
+    inputs:
+      cron:
+        description: 'Zamanlayıcı dakikası (boş: dokunma)'
+        type: choice
+        options: ['', '5', '15']
+        default: ''
+permissions:
+  contents: read
+concurrency: sunucu
+jobs:
+  yukle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CRON: ${{ inputs.cron }}
+      API: https://api.cloudflare.com/client/v4
+      AD: sigara-birakma
+    steps:
+      - uses: actions/checkout@v4
+      - name: Hazırlık
+        id: hazir
+        run: |
+          if [ -z "$TOKEN" ]; then echo "::notice::Anahtar henüz eklenmemiş, yükleme atlandı."; exit 0; fi
+          if [ ! -f worker/worker.js ]; then echo "::notice::worker/worker.js yok, yükleme atlandı."; exit 0; fi
+          cp worker/worker.js /tmp/k.mjs && node --check /tmp/k.mjs
+          T=$(printf %s "$TOKEN" | tr -d '[:space:]'); echo "::add-mask::$T"
+          curl -sS "$API/accounts?per_page=50" -H "Authorization: Bearer $T" > /tmp/a.json
+          jq -c '[.success,(.errors//[]|map({code,message})),(.result//[]|length)]' /tmp/a.json
+          A=""
+          for X in $(jq -r '(.result//[])[].id' /tmp/a.json); do
+            echo "::add-mask::$X"
+            if curl -sS "$API/accounts/$X/workers/scripts" -H "Authorization: Bearer $T" | jq -e --arg n "$AD" '(.result//[])|any(.id==$n)' >/dev/null; then A=$X; fi
+          done
+          if [ -z "$A" ]; then echo "::error::Bu anahtar $AD sunucusunu göremiyor. İzinler: Workers Scripts Edit ve Account Settings Read olmalı."; exit 1; fi
+          echo "ACCOUNT=$A" >> "$GITHUB_ENV"
+          echo "tamam=1" >> "$GITHUB_OUTPUT"
+      - name: Kodu yükle (bağlantılara, gizli değişkenlere ve ayarlara dokunmaz)
+        if: steps.hazir.outputs.tamam == '1'
+        run: |
+          set -o pipefail
+          T=$(printf %s "$TOKEN" | tr -d '[:space:]'); echo "::add-mask::$T"
+          for YOL in "workers/scripts/$AD/content" "workers/services/$AD/environments/production/content"; do
+            K=$(curl -sS -o /tmp/c.json -w '%{http_code}' -X PUT "$API/accounts/$ACCOUNT/$YOL" \
+              -H "Authorization: Bearer $T" \
+              -F 'metadata={"main_module":"worker.js"};type=application/json' \
+              -F 'worker.js=@worker/worker.js;filename=worker.js;type=application/javascript+module')
+            echo "$YOL: HTTP $K $(jq -c '[.success,(.errors//[]|map({code,message}))]' /tmp/c.json 2>/dev/null)"
+            if jq -e '.success==true' /tmp/c.json >/dev/null 2>&1; then exit 0; fi
+          done
+          echo "::error::Cloudflare kodu kabul etmedi"; exit 1
+      - name: Zamanlayıcı
+        if: steps.hazir.outputs.tamam == '1' && inputs.cron != ''
+        run: |
+          T=$(printf %s "$TOKEN" | tr -d '[:space:]'); echo "::add-mask::$T"
+          curl -sS -X PUT "$API/accounts/$ACCOUNT/workers/scripts/$AD/schedules" -H "Authorization: Bearer $T" \
+            -H 'Content-Type: application/json' -d "[{\"cron\":\"*/$CRON * * * *\"}]" > /tmp/s.json
+          jq -c '[.success,(.errors//[]|map({code,message})),(.result.schedules//[]|map(.cron))]' /tmp/s.json; jq -e '.success==true' /tmp/s.json >/dev/null
+      - name: Canlı kontrol
+        if: steps.hazir.outputs.tamam == '1'
+        run: |
+          sleep 5
+          test "$(curl -s -o /dev/null -w '%{http_code}' https://sigara-birakma.utkun.workers.dev/push/key)" = 200 && echo "Sunucu yanıt veriyor"
