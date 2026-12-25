@@ -15,10 +15,10 @@
  * SÜRÜM NUMARASI: nefes.html'i her güncellediğinde bu sayıyı artır.
  * Artırmazsan telefonlar eski sürümü göstermeye devam edebilir.
  */
-const SURUM = 'nefes-v31';
+const SURUM = 'nefes-v32';
 // Sürüm notu: worker bu satırı okuyup abonelere "Nefes güncellendi" bildirimi
 // gönderiyor. Her güncellemede SURUM'u artır ve buraya kısa bir not yaz.
-const NOT = 'Genel bakım tamam. Bildirimler daha sağlam, yazarken hiçbir şey kaybolmuyor.';
+const NOT = 'İlerleme bildirimleri için önemli bir düzeltme. Uygulamayı bir kez açman yeterli.';
 
 const KABUK = [
   './',
@@ -120,33 +120,37 @@ self.addEventListener('fetch', (event) => {
 // "declarative web push" biçiminde ({web_push:8030, notification:{...}}),
 // eski biçim ({title, body}) de kabul edilir. iOS her push'ta görünür bir
 // bildirim ister. Göstermezsek birkaç kez sonra aboneliği iptal eder.
+// Simgedeki sayı. Asla beklenmez: iPhone "mutable" bildirim işlenirken bu çağrıya cevap vermiyor,
+// beklenirse bildirimin kendisi de takılıp görünmüyor. Safari sayıyı olay bitince kendisi uygular.
+function rozet(n) {
+  try {
+    if (typeof n !== 'number' || !self.navigator || !self.navigator.setAppBadge) return;
+    const p = n > 0 ? self.navigator.setAppBadge(n) : self.navigator.clearAppBadge();
+    if (p && p.catch) p.catch(() => {});
+  } catch (e) {}
+}
+
 self.addEventListener('push', (event) => {
   // iOS 18.4+ "mutable" declarative mesaj: tarayıcı bildirimi zaten hazırlamış (event.notification).
   // Biz sadece simgedeki sayıyı ayarlıyoruz. Bildirim göstermezsek tarayıcı kendisininkini gösterir,
   // bunun bir cezası yok. data bu yolda null gelir.
   if (event.notification) {
-    const nd = event.notification.data || {};
-    if (typeof nd.badge === 'number' && self.navigator && self.navigator.setAppBadge) {
-      event.waitUntil((nd.badge > 0 ? self.navigator.setAppBadge(nd.badge) : self.navigator.clearAppBadge()).catch(() => {}));
-    }
+    rozet((event.notification.data || {}).badge);
     return;
   }
   let d = {};
   try { d = event.data ? event.data.json() : {}; }
   catch (e) { d = { title: 'Nefes', body: event.data ? event.data.text() : '' }; }
   const n = d.notification || d;
-  const jobs = [self.registration.showNotification(n.title || 'Nefes', {
+  event.waitUntil(self.registration.showNotification(n.title || 'Nefes', {
     body: n.body || '',
     icon: './icons/icon-192.png',
     badge: './icons/icon-96.png',
     tag: n.tag || d.tag || undefined,
     data: { url: n.navigate || './', badge: typeof d.nefes_badge === 'number' ? d.nefes_badge : undefined },
-  })];
+  }));
   // simgedeki gün sayısı (uygulama kapalıyken de güncellensin)
-  if (typeof d.nefes_badge === 'number' && self.navigator && self.navigator.setAppBadge) {
-    jobs.push((d.nefes_badge > 0 ? self.navigator.setAppBadge(d.nefes_badge) : self.navigator.clearAppBadge()).catch(() => {}));
-  }
-  event.waitUntil(Promise.all(jobs));
+  rozet(d.nefes_badge);
 });
 
 // Sayfa, telefondaki service worker sürümünü sorar. Sunucu yeni bildirim biçimini

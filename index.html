@@ -1297,7 +1297,7 @@ const D=86400,H=3600,Y=365*D;
 // Veri servisi sabit: kendi Cloudflare Worker'ın. Ayarlardan girilmez.
 const WORKER_URL='https://sigara-birakma.utkun.workers.dev/';
 // Sürüm notu: sw.js'teki NOT ile aynı. Güncellemeden sonraki ilk açılışta bir kez gösterilir.
-const SURUM_NOTU={v:'v31',t:'Genel bakım tamam. Bildirimler daha sağlam, yazarken hiçbir şey kaybolmuyor, mektup taslağın sen gönderene kadar duruyor.'};
+const SURUM_NOTU={v:'v32',t:'20 dk, gün ve madalya bildirimleri iPhone ekranında takılabiliyordu, onu düzelttik. Ayarlar > Bildirimler içinden bir deneme gönderebilirsin.'};
 const AUTO_DEFAULTS={
   everyDays:7,
   hour:9,
@@ -3269,13 +3269,15 @@ async function pushDisable(){
   try{await postJSON('sync',{id:S.devId,state:devState(),push:null})}catch(e){}
   toast('Bildirimler kapatıldı');
 }
+// Deneme de gerçek bildirimler gibi simgedeki gün sayısını taşır
+const testBadge=()=>S.push.badge!==false?Math.max(0,Math.floor((Date.now()-S.quitAt)/D/1000)):undefined;
 async function pushTest(closed,again){
   const b=$(closed?'pTestC':'pTest'),t=b?b.textContent:'';if(b){b.disabled=true;b.textContent='Gönderiliyor...'}
   try{await syncDevice(true);
-    if(closed){await postJSON('push/test',{id:S.devId,delay:15});
+    if(closed){await postJSON('push/test',{id:S.devId,delay:15,badge:testBadge()});
       showUndo('15 saniye sonra bildirim gelecek. Şimdi uygulamayı kapat (aşağıdan yukarı kaydır) ve telefonu kilitle.',null,'Tamam');
       setTimeout(()=>{pushStat=null;pushStatus(true)},25000)}
-    else{await postJSON('push/test',{id:S.devId});toast('Gönderildi. Birkaç saniye içinde gelir.');setTimeout(()=>pushStatus(true),1500)}}
+    else{await postJSON('push/test',{id:S.devId,badge:testBadge()});toast('Gönderildi. Birkaç saniye içinde gelir.');setTimeout(()=>pushStatus(true),1500)}}
   catch(e){
     // abonelik ölmüş: yenile ve bir kez daha dene
     if(e.j&&e.j.resub&&!again&&await renewSub(true)){if(b){b.disabled=false;b.textContent=t}return pushTest(closed,true)}
