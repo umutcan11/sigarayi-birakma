@@ -15,10 +15,10 @@
  * SÜRÜM NUMARASI: nefes.html'i her güncellediğinde bu sayıyı artır.
  * Artırmazsan telefonlar eski sürümü göstermeye devam edebilir.
  */
-const SURUM = 'nefes-v30';
+const SURUM = 'nefes-v31';
 // Sürüm notu: worker bu satırı okuyup abonelere "Nefes güncellendi" bildirimi
 // gönderiyor. Her güncellemede SURUM'u artır ve buraya kısa bir not yaz.
-const NOT = 'Birlikte sıfırlayınca 20 dk ve 2 saat gibi bildirimler artık ikinize de geliyor.';
+const NOT = 'Genel bakım tamam. Bildirimler daha sağlam, yazarken hiçbir şey kaybolmuyor.';
 
 const KABUK = [
   './',
@@ -40,7 +40,8 @@ self.addEventListener('install', (event) => {
     // henüz yüklenmemişse) tüm kurulumu düşürüyordu. Böylece eksik ikon
     // yüzünden uygulama çevrimdışı çalışmaz hale gelmez.
     caches.open(SURUM)
-      .then((cache) => Promise.allSettled(KABUK.map((u) => cache.add(u))))
+      // reload: tarayıcının 10 dakikalık önbelleğindeki eski sayfayı yeni sürüm diye saklama
+      .then((cache) => Promise.allSettled(KABUK.map((u) => cache.add(new Request(u, { cache: 'reload' })))))
       .then(() => self.skipWaiting())
   );
 });
@@ -48,7 +49,8 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== SURUM).map((k) => caches.delete(k)))
+      // Aynı adreste başka uygulama da olabilir (Evre). Sadece kendi eski sürümlerini sil.
+      Promise.all(keys.filter((k) => k.startsWith('nefes-') && k !== SURUM).map((k) => caches.delete(k)))
     ).then(() => self.clients.claim())
   );
 });
@@ -74,7 +76,9 @@ self.addEventListener('fetch', (event) => {
   if (req.mode === 'navigate') {
     event.respondWith((async () => {
       const cache = await caches.open(SURUM);
-      const net = fetch(req).then((res) => { if (res && res.ok) cache.put(req, res.clone()); return res; });
+      // no-cache: GitHub sayfayı 10 dakika önbellekte tutuyor, yeni sürüm var mı diye her açılışta sor
+      const net = fetch(req.url, { cache: 'no-cache', credentials: 'same-origin' }).then((res) => (res.redirected ? fetch(req) : res))
+        .then((res) => { if (res && res.ok) cache.put(req, res.clone()); return res; });
       const res = await Promise.race([net.catch(() => null), new Promise((r) => setTimeout(() => r(null), 4000))]);
       if (res && res.ok) return res;
       const cached = (await cache.match(req, { ignoreSearch: true })) || (await cache.match('./index.html')) || (await cache.match('./'));
