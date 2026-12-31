@@ -34,26 +34,97 @@ button{font-family:inherit;color:inherit;background:none;border:none;cursor:poin
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 button,.opt,.tag,.tabbar,label.tgl,summary{touch-action:manipulation;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 /* setup */
-.setup{position:fixed;inset:0;background:var(--ink);z-index:80;overflow-y:auto;
-  padding:calc(env(safe-area-inset-top) + 54px) 24px calc(env(safe-area-inset-bottom) + 40px);display:none}
+.setup{position:fixed;inset:0;background:var(--ink);z-index:80;overflow-y:auto;overscroll-behavior:contain;
+  padding:calc(env(safe-area-inset-top) + 14px) 22px 0;display:none}
 .setup.open{display:block}
-.setup .wrap{max-width:420px;margin:0 auto}
+.setup .wrap{max-width:420px;margin:0 auto;min-height:100%;display:flex;flex-direction:column}
+.obTop{display:flex;align-items:center;gap:10px;height:44px;flex:none}
+.obBack{width:44px;height:44px;margin-left:-14px;display:grid;place-items:center;color:var(--muted);flex:none}
+.obBack svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.obBar{flex:1;display:flex;gap:5px}
+.obBar i{flex:1;height:4px;border-radius:2px;background:var(--track);overflow:hidden}
+.obBar i::after{content:"";display:block;height:100%;border-radius:2px;background:var(--air);transform:scaleX(0);transform-origin:left;transition:transform .35s ease}
+.obBar i.on::after{transform:none}
+.obSkip{min-width:44px;height:44px;margin-right:-8px;padding:0 8px;font-size:14px;font-weight:600;color:var(--muted);flex:none}
+.obMain{flex:1;padding:26px 0 24px}
+.obMain.mid{display:flex;flex-direction:column;justify-content:center;text-align:center;padding-top:0}
+.obIn{animation:obIn .32s cubic-bezier(.2,.7,.2,1) both}.obIn.obRev{animation-name:obInB}
+@keyframes obIn{from{opacity:0;transform:translateX(18px)}}
+@keyframes obInB{from{opacity:0;transform:translateX(-18px)}}
 .step{font-family:var(--mono);font-size:11px;color:var(--air);letter-spacing:.18em;margin-bottom:18px}
 .q{font-size:26px;font-weight:700;letter-spacing:-.02em;line-height:1.2}
 .qs{font-size:14px;color:var(--muted);margin-top:12px;line-height:1.5}
-.opts{display:flex;flex-direction:column;gap:10px;margin-top:30px}
-.opt{padding:16px 18px;border:1px solid var(--line);border-radius:14px;text-align:left;font-size:15px;transition:border-color .15s}
-.opt:active,.opt.sel{border-color:var(--air);background:rgba(var(--airA),.09)}
-.bigin{width:100%;font-family:var(--mono);font-size:34px;font-weight:700;color:var(--air);background:none;
-  border:none;border-bottom:1.5px solid var(--line);padding:14px 0;text-align:center;margin-top:26px}
-.bigin:focus{outline:none;border-bottom-color:var(--air)}
-.unit{text-align:center;font-size:12.5px;color:var(--muted);margin-top:10px}
-.nav{display:flex;gap:10px;margin-top:34px}
-.nav button{flex:1;padding:16px;border-radius:100px;font-size:15px;font-weight:700}
-.pri{background:var(--air);color:var(--onair)}
 .sec{border:1px solid var(--line);color:var(--muted);font-weight:500!important;flex:0 0 90px!important}
+.setup .q{font-size:29px;font-weight:800;letter-spacing:-.025em;line-height:1.16;text-wrap:balance}
+.setup .qs{font-size:15px;color:var(--sub);margin-top:10px;text-wrap:pretty}
+.obFoot{position:sticky;bottom:0;flex:none;padding:12px 0 calc(env(safe-area-inset-bottom) + 18px);background:linear-gradient(rgba(var(--inkA),0),rgb(var(--inkA)) 14px)}
+.obFoot button{width:100%;min-height:54px;border-radius:100px;font-size:16px;font-weight:700}
+.obFoot .pri:disabled{opacity:.38}
+.obFoot .txt{min-height:46px;font-size:14.5px;font-weight:600;color:var(--muted);margin-top:4px}
+.pri{background:var(--air);color:var(--onair)}
+.pri:active{filter:brightness(.92)}
 .dtin{width:100%;font-family:var(--mono);font-size:16px;color:var(--bone);background:var(--surface);
   border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:16px}
+.setup .dtin{text-align:left;border-radius:14px;padding:16px}
+.setup .dtin.big{font-size:22px;font-weight:700;padding:18px;margin-top:28px}
+.setup .dtin::placeholder{color:var(--muted);font-weight:500}
+.setup .dtin:focus{outline:none;border-color:var(--air);box-shadow:0 0 0 3px rgba(var(--airA),.16)}
+/* karşılama ve kapanış: akciğer */
+.obLung{width:min(74vw,290px,40vh);margin:0 auto}
+.obLung svg{overflow:visible;display:block;width:100%;height:auto}
+.obLung .lungAir,.obLung .lungDia{display:none}
+.obLung .lobe,.obLung .tar{transition:none}
+#ob-lungBody{transform-origin:100px 30px;animation:obBr 10s ease-in-out infinite}
+@keyframes obBr{0%,100%{transform:none}40%{transform:scale(1.035,1.075)}}
+.obWhen{font-size:14px;color:var(--muted);margin:16px 0 26px;font-weight:600}
+.obWhen b{display:inline-block;min-width:66px;color:var(--air);font-weight:800}
+/* seçenekler */
+.opts{display:flex;flex-direction:column;gap:10px;margin-top:26px}
+.opt{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:62px;padding:12px 18px;background:var(--surface);border:1.5px solid var(--line);border-radius:18px;text-align:left;font-size:16px;font-weight:700;transition:border-color .15s,background .15s}
+.opt small{font-size:13.5px;font-weight:500;color:var(--muted);text-align:right}
+.opt.sel{border-color:var(--air);background:rgba(var(--airA),.1)}
+.opt.sel small{color:var(--air);font-weight:700}
+.opt:active{border-color:var(--air)}
+.obLive{margin-top:22px;font-size:15px;line-height:1.5;color:var(--sub);text-align:center;min-height:46px;text-wrap:balance}
+.obLive b{color:var(--bone);font-weight:800}
+/* sayı seçimi */
+.obNum{display:grid;grid-template-columns:56px 1fr 56px;align-items:center;gap:8px;margin-top:26px}
+.obNum button{width:56px;height:56px;border-radius:50%;background:var(--surface);border:1.5px solid var(--line);color:var(--air);font-size:28px;font-weight:500;line-height:1}
+.obNum button:active{border-color:var(--air);background:rgba(var(--airA),.1)}
+.obNum input{width:100%;min-width:0;background:none;border:none;color:var(--bone);text-align:center;font-family:var(--mono);font-size:64px;font-weight:800;letter-spacing:-.04em;line-height:1.1;padding:0;appearance:none;-webkit-appearance:none;-moz-appearance:textfield}
+.obNum input::-webkit-inner-spin-button{display:none}
+.obNum input:focus{outline:none;color:var(--air)}
+.unit{text-align:center;font-size:14px;color:var(--muted);margin-top:2px}
+.obChips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.obChips.c{justify-content:center}
+.obChip{min-height:44px;padding:9px 16px;border-radius:100px;background:var(--surface);border:1.5px solid var(--line);font-size:14.5px;font-weight:600;text-align:left}
+.obChip.sel{border-color:var(--air);background:rgba(var(--airA),.12);color:var(--air);font-weight:700}
+/* içilen sigaralar: 20'lik paketin kendisi */
+.cigs{display:grid;grid-template-columns:repeat(20,1fr);gap:4px;margin-top:30px;height:64px}
+.cigs i{border-radius:3px;background:linear-gradient(var(--cigT) 30%,var(--cigB) 30%);opacity:.16;transform:scaleY(.86);transform-origin:bottom;transition:opacity .2s,transform .2s}
+.cigs i.on{opacity:1;transform:none}
+.setup{--cigT:#D98B52;--cigB:#FFFFFF}
+html[data-theme="light"] .setup{--cigB:#CBD6D1}
+.obPk{text-align:center;font-size:13.5px;color:var(--muted);margin-top:10px;font-weight:600}
+.obAdd{display:flex;gap:8px;margin-top:20px}.obAdd .dtin{margin:0;flex:1;min-width:0}
+.obAdd button{flex:none;padding:0 18px;border-radius:14px;border:1.5px solid var(--air);color:var(--air);font-weight:700;font-size:15px}
+/* kapanış */
+.obSum{margin-top:24px;background:var(--surface);border-radius:20px;padding:4px 18px;text-align:left}
+.obSum div{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:14px 0;font-size:14.5px;color:var(--sub)}
+.obSum div+div{border-top:1px solid var(--line)}
+.obSum b{color:var(--bone);font-weight:800;font-size:16px;text-align:right;white-space:nowrap}
+.obNote{font-size:12.5px;line-height:1.45;color:var(--muted);text-align:center;margin-top:16px;text-wrap:balance}
+/* ana ekrana ekleme */
+.obIcon{width:84px;height:84px;border-radius:20px;display:block;margin:4px 0 24px;box-shadow:0 10px 26px rgba(0,0,0,.18)}
+.obSteps{list-style:none;margin-top:26px;background:var(--surface);border-radius:20px;padding:2px 18px}
+.obSteps li{display:flex;gap:14px;align-items:center;padding:15px 0;font-size:15px;line-height:1.4;color:var(--sub)}
+.obSteps li+li{border-top:1px solid var(--line)}
+.obSteps b{color:var(--bone);font-weight:700}
+.obSteps span{flex:none;width:40px;height:40px;border-radius:12px;background:rgba(var(--airA),.12);color:var(--air);display:grid;place-items:center}
+.obSteps svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.obSteps img{width:40px;height:40px;border-radius:10px;display:block}
+@media (max-height:700px){.obMain{padding-top:14px}.setup .q{font-size:25px}.opts{margin-top:18px}.opt{min-height:56px}.cigs{margin-top:20px;height:50px}.obNum{margin-top:16px}.obNum input{font-size:52px}.obLung{width:min(60vw,33vh)}.obWhen{margin:10px 0 16px}}
+@media (prefers-reduced-motion:reduce){.obIn,#ob-lungBody{animation:none}.obBar i::after,.cigs i{transition:none}}
 
 /* hero */
 .hero{text-align:center;padding:6px 0 22px}
@@ -1194,10 +1265,10 @@ html[data-theme="dark"] .sI.b{background:rgba(125,189,235,.14);color:#7DBDEB}
 <div class="sheet" id="profSheet"><div class="shBox" role="dialog" aria-label="Profilin">
   <div class="shHead"><b>Profilin</b><button id="pfX" aria-label="Kapat">×</button></div>
   <div class="pfTop"><span class="pfAv" id="pfAv"></span><div><label class="pfPhoto">Fotoğraf seç<input type="file" accept="image/*" id="pfFile" hidden></label><button type="button" class="pfDel" id="pfDel" hidden>Kaldır</button><div class="pfSw" id="pfSw"></div></div></div>
-  <label class="pfF"><span>Adın</span><input id="pfName" maxlength="24" placeholder="Adın" autocomplete="given-name"><small>Coda bu adı görür</small></label>
+  <label class="pfF"><span>Adın</span><input id="pfName" maxlength="24" placeholder="Adın" autocomplete="given-name"><small>Bağlandığın kişi bu adı görür</small></label>
   <label class="pfF"><span>Doğum yılın</span><input id="pfBirth" inputmode="numeric" maxlength="4" placeholder="Örn. 2003"><small>Yaşına göre kazancını hesaplar, kimseyle paylaşılmaz</small></label>
   <label class="pfF"><span>Kaç yaşında başladın</span><input id="pfStart" inputmode="numeric" maxlength="2" placeholder="Örn. 17"><small>Kaç yıl içtiğini bulmak için</small></label>
-  <div class="pfNote">Bu bilgiler sadece telefonunda ve şifreli yedeğinde kalır. Coda yalnızca adını ve gün sayını görür.</div>
+  <div class="pfNote">Bu bilgiler sadece telefonunda ve şifreli yedeğinde kalır. Bağlandığın kişi yalnızca adını ve gün sayını görür.</div>
   <button class="pBtn" id="pfSave">Kaydet</button>
 </div></div>
 <div class="sheet" id="bizSheet"><div class="shBox" role="dialog" aria-label="Biz">
@@ -1297,7 +1368,7 @@ const D=86400,H=3600,Y=365*D;
 // Veri servisi sabit: kendi Cloudflare Worker'ın. Ayarlardan girilmez.
 const WORKER_URL='https://sigara-birakma.utkun.workers.dev/';
 // Sürüm notu: sw.js'teki NOT ile aynı. Güncellemeden sonraki ilk açılışta bir kez gösterilir.
-const SURUM_NOTU={v:'v32',t:'20 dk, gün ve madalya bildirimleri iPhone ekranında takılabiliyordu, onu düzelttik. Ayarlar > Bildirimler içinden bir deneme gönderebilirsin.'};
+const SURUM_NOTU={v:'v33',t:'Yeni kurulum ekranları hazır. Arkadaşların Nefes\'i artık daha kolay kuracak.'};
 const AUTO_DEFAULTS={
   everyDays:7,
   hour:9,
@@ -1638,59 +1709,119 @@ function fv(c,days,annual,noInterest=0,start=0){
 }
 
 /* ---------- setup ---------- */
-let stp=0,tmp={};
+let stp=0,tmp={},obDir=0,obRaf=0;
+const OB_SVG={
+  back:'<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>',
+  share:'<svg viewBox="0 0 24 24"><path d="M12 15V3.5M8 7l4-3.5L16 7M8 10.5H6.5a1.5 1.5 0 0 0-1.5 1.5v7a1.5 1.5 0 0 0 1.5 1.5h11a1.5 1.5 0 0 0 1.5-1.5v-7a1.5 1.5 0 0 0-1.5-1.5H16"/></svg>',
+  add:'<svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4.5"/><path d="M12 8.5v7M8.5 12h7"/></svg>'};
+const OB_REASONS=['Nefesim açılsın','Sevdiklerim için','Param bana kalsın','Kokusundan kurtulayım','Spor yaparken yorulmayayım','Bağımlı olmak istemiyorum'];
+const isIOS=()=>/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+// uygulama içi tarayıcılarda "Ana Ekrana Ekle" çıkmıyor
+const inAppWeb=()=>/Instagram|FBAN|FBAV|TikTok|musical_ly|Line\//i.test(navigator.userAgent);
+// Akciğer çiziminin kurulum ekranındaki kopyası. id'ler çakışmasın diye önek alıyor.
+function obLung(){return '<div class="obLung" aria-hidden="true">'+$('lungSvg').outerHTML.replace(/ id="/g,' id="ob-').replace(/url\((&quot;)?#/g,'url($1#ob-').replace(/ role="img" aria-label="[^"]*"/,'')+'</div>'}
+function obPaint(p){const svg=$('ob-lungSvg');if(!svg)return;svg.style.setProperty('--lung',lerpHex(LUNG_SICK,LUNG_HEALTHY,p));
+  SPOT_META.forEach(([id,op,cl])=>{const e=$('ob-'+id);if(e)e.style.opacity=spotOpacity(op,cl,p).toFixed(2)})}
+const obAgo=d=>d<1?'Bugün':d<30?Math.floor(d)+'. gün':Math.floor(d/30)+'. ay';
+function obPlay(){cancelAnimationFrame(obRaf);const w=$('obWhen');
+  if(reduceMotion()){obPaint(.5);w.innerHTML='<b>'+obAgo(lungDays(.5))+'</b>';return}
+  const t0=performance.now()+900;obPaint(0);
+  const f=t=>{if(!$('obWhen'))return;const k=Math.max(0,Math.min(1,(t-t0)/7000));obPaint(k);w.innerHTML='<b>'+obAgo(lungDays(k))+'</b>';if(k<1)obRaf=requestAnimationFrame(f)};
+  obRaf=requestAnimationFrame(f)}
+const obVal=(id,def,min,max)=>{const v=trNum($(id).value);return isFinite(v)&&String($(id).value).trim()!==''?Math.min(max,Math.max(min,v)):def};
+const obDaily=()=>(tmp.perDay||20)/20*(tmp.packPrice||130);
+// − ve + düğmeli büyük sayı alanı
+function obStepper(id,val,unit,chips,fmt){return '<div class="obNum"><button type="button" data-d="-1" aria-label="Azalt">−</button><input type="text" id="'+id+'" value="'+val+'" inputmode="numeric" enterkeyhint="next" maxlength="4" autocomplete="off" aria-label="'+unit+'"><button type="button" data-d="1" aria-label="Artır">+</button></div><div class="unit">'+unit+'</div><div class="obChips c">'+chips.map(c=>'<button type="button" class="obChip" data-v="'+c+'">'+fmt(c)+'</button>').join('')+'</div>'}
+function obStepperOn(id,def,min,max,by,cb){const i=$(id),up=()=>{const v=obVal(id,def,min,max);document.querySelectorAll('#setupBody .obChip').forEach(c=>c.classList.toggle('sel',+c.dataset.v===v));cb(v)};
+  document.querySelectorAll('.obNum button').forEach(b=>b.onclick=()=>{const v=obVal(id,def,min,max),d=+b.dataset.d;i.value=Math.min(max,Math.max(min,d>0?Math.floor(v/by)*by+by:Math.ceil(v/by)*by-by));up()});
+  document.querySelectorAll('#setupBody .obChip').forEach(c=>c.onclick=()=>{i.value=c.dataset.v;up()});
+  i.oninput=up;i.onfocus=()=>i.select();i.onblur=()=>{i.value=obVal(id,def,min,max);up()};up()}
 const STEPS=[
- {t:'Ne zaman içtin son sigaranı?',s:'Bilmiyorsan yaklaşık seç. Sonradan Ayarlar\'dan gün ve saatine kadar düzeltebilirsin.',
-  r:()=>'<div class="opts">'+
-   ['Şu an bırakıyorum','Bugün sabah','Dün','Daha eski — tarih seçeyim'].map((o,i)=>'<button class="opt" data-w="'+i+'">'+o+'</button>').join('')+
-   '</div><input type="datetime-local" class="dtin hidden" id="sd"><button class="rsLink" id="rsBtn">Daha önce kullandım, buluttan yükle</button>'},
- {t:'Günde kaç sigara içiyordun?',s:'Para, ömür ve içilmeyen sigara hesapları bunun üzerinden çalışıyor.',
-  r:()=>'<input type="number" class="bigin" id="s2" value="20" min="1" max="80" inputmode="numeric"><div class="unit">adet / gün</div>'},
- {t:'Bir paket kaç lira?',s:'Son aldığın fiyatı yaz.',
-  r:()=>'<input type="number" class="bigin" id="s3" value="110" min="1" max="5000" inputmode="numeric"><div class="unit">₺ / 20\'lik paket</div>'},
- {t:'Bu parayı değerlendirsen?',s:'Biriken tutarın günlük bileşik faizle nereye gideceğini gösteriyorum. Mevduat, fon, ne düşünüyorsan onun yıllık oranını yaz — bir tahmin, taahhüt değil.',
-  r:()=>'<input type="number" class="bigin" id="s4" value="40" min="0" max="200" step="0.5" inputmode="decimal"><div class="unit">yıllık % faiz</div>'},
- {t:'Neye biriktiriyorsun?',s:'İsteğe bağlı ama işe yarıyor: soyut bir rakam yerine somut bir şey görmek. Boş bırakabilirsin.',
-  r:()=>'<input type="text" class="dtin" id="s5a" placeholder="örn. kask, lastik takımı, tatil" style="text-align:left">'+
-        '<input type="number" class="bigin" id="s5b" placeholder="0" min="0" inputmode="numeric"><div class="unit">₺ hedef tutarı</div>'},
- {t:'Neden bırakıyorsun?',s:'Kendi cümlelerinle yaz. Kriz anında nefes ekranında bunlar çıkacak — benim yazacağım hiçbir motivasyon cümlesi senin kendi sebebin kadar tutmaz.',
-  r:()=>'<input type="text" class="dtin" id="r1" placeholder="1. sebep" style="text-align:left">'+
-        '<input type="text" class="dtin" id="r2" placeholder="2. sebep" style="text-align:left">'+
-        '<input type="text" class="dtin" id="r3" placeholder="3. sebep" style="text-align:left">'}
-];
-function drawStep(){
-  const st=STEPS[stp];
-  $('setupBody').innerHTML='<div class="step">'+(stp+1)+' / '+STEPS.length+'</div><h1 class="q">'+st.t+'</h1><p class="qs">'+st.s+'</p>'+st.r()+
-   '<div class="nav">'+(stp>0?'<button class="sec" id="bk">Geri</button>':'')+'<button class="pri" id="nx">'+(stp===STEPS.length-1?'Başla':'Devam')+'</button></div>';
-  if(stp===0){
-    $('rsBtn').onclick=restoreFlow;
+ {k:'ad',t:()=>'Sana nasıl seslenelim?',s:'Biriyle bağlanırsan bu adı görür.',skip:1,
+  r:()=>'<input type="text" class="dtin big" id="obName" maxlength="24" placeholder="Adın" autocomplete="given-name" autocapitalize="words" enterkeyhint="next" value="'+esc(tmp.name||'')+'">',
+  save:()=>{tmp.name=$('obName').value.trim().slice(0,24)}},
+ {k:'ne',t:()=>(tmp.name?esc(tmp.name)+', son':'Son')+' sigaran ne zamandı?',s:'Sayacın buradan başlıyor. Tam bilmiyorsan yaklaşık seç, sonra dakikasına kadar düzeltebilirsin.',
+  r:()=>'<div class="opts">'+['Şu an bırakıyorum','Bugün sabah','Dün akşam','Daha eski'].map((o,i)=>'<button type="button" class="opt'+(tmp.w===i?' sel':'')+'" data-w="'+i+'">'+o+'<small>'+['Sayaç şimdi başlar','08.00','20.00','Tarih seç'][i]+'</small></button>').join('')+
+   '</div><input type="datetime-local" class="dtin'+(tmp.w===3?'':' hidden')+'" id="sd" aria-label="Son sigaranın tarihi ve saati"><p class="obLive" id="obLive" aria-live="polite"></p>',
+  on:()=>{const nx=$('nx'),live=()=>{nx.disabled=!tmp.quitAt;const s=(Date.now()-tmp.quitAt)/1000;$('obLive').innerHTML=!tmp.quitAt||tmp.w===0?'':s<60?'Sayacın <b>şimdi</b> başlayacak.':'Şimdiden <b>'+dur(s)+'</b> sigarasızsın.'};
+    if(tmp.w===3)$('sd').value=tl(tmp.quitAt);$('sd').max=tl(Date.now()+60e3);
     document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
-      document.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');
-      const w=+b.dataset.w,n=new Date();
+      document.querySelectorAll('.opt').forEach(x=>x.classList.toggle('sel',x===b));
+      const w=tmp.w=+b.dataset.w,n=new Date();
       if(w===0)tmp.quitAt=Date.now();
       if(w===1){n.setHours(8,0,0,0);tmp.quitAt=Math.min(Date.now(),n.getTime())}
       if(w===2){n.setDate(n.getDate()-1);n.setHours(20,0,0,0);tmp.quitAt=n.getTime()}
-      if(w===3){$('sd').classList.remove('hidden');$('sd').value=tl(Date.now());$('sd').max=tl(Date.now()+60e3);tmp.quitAt=Date.now();
-        $('sd').onchange=e=>{if(!e.target.value)return;const t=new Date(e.target.value).getTime();if(!isFinite(t))return;tmp.quitAt=Math.min(Date.now(),t);if(t>Date.now()){e.target.value=tl(Date.now());toast('İleri bir tarih olamaz, şimdiye ayarlandı')}}}
-      else $('sd').classList.add('hidden');
-    });
-  }
-  $('nx').onclick=()=>{
-    if(stp===0&&!tmp.quitAt)return;
-    const pn=(id,def,min,max,tr)=>{const v=tr?trNum($(id).value):parseFloat(String($(id).value).replace(',','.'));return isFinite(v)?Math.min(max,Math.max(min,v)):def};
-    if(stp===1)tmp.perDay=Math.round(pn('s2',20,1,80));
-    if(stp===2)tmp.packPrice=pn('s3',110,1,5000);
-    if(stp===3)tmp.rate=pn('s4',40,0,200);
-    if(stp===4){tmp.goalName=$('s5a').value.trim().slice(0,40);tmp.goalAmount=pn('s5b',0,0,1e9,1)}
-    if(stp===5){tmp.reasons=[$('r1').value,$('r2').value,$('r3').value].map(v=>v.trim().slice(0,120)).filter(Boolean);finish();return}
-    stp++;drawStep();
-  };
-  if($('bk'))$('bk').onclick=()=>{stp--;drawStep()};
+      if(w===3){tmp.quitAt=Date.now();$('sd').value=tl(Date.now())}
+      $('sd').classList.toggle('hidden',w!==3);live()});
+    $('sd').onchange=e=>{if(!e.target.value)return;const t=new Date(e.target.value).getTime();if(!isFinite(t))return;tmp.quitAt=Math.min(Date.now(),t);if(t>Date.now()){e.target.value=tl(Date.now());toast('İleri bir tarih olamaz, şimdiye ayarlandı')}live()};
+    live()}},
+ {k:'kac',t:()=>'Günde kaç sigara içiyordun?',s:'İçmediğin her sigarayı buna göre sayacağım.',
+  r:()=>'<div class="cigs" id="cigs" aria-hidden="true">'+'<i></i>'.repeat(20)+'</div><div class="obPk" id="obPk"></div>'+obStepper('s2',tmp.perDay||20,'günde',[5,10,20,30],c=>c)+'<p class="obLive" id="obLive"></p>',
+  on:()=>obStepperOn('s2',20,1,80,1,v=>{v=Math.round(v);const l=(v-1)%20+1,f=Math.floor((v-1)/20);
+    [...$('cigs').children].forEach((e,i)=>e.classList.toggle('on',i<l));$('obPk').textContent=v%20===0?(v/20)+' paket':f?f+' paket + '+l+' sigara':'';
+    $('obLive').innerHTML='Bir yılda <b>'+T(v*365)+' sigara</b> eder.'}),
+  save:()=>{tmp.perDay=Math.round(obVal('s2',20,1,80))}},
+ {k:'fiyat',t:()=>'Paketi kaç liraya alıyordun?',s:'Son aldığın fiyatı yaz. Zam gelirse Ayarlar\'dan değiştirirsin.',
+  r:()=>obStepper('s3',tmp.packPrice||130,'₺ / 20\'lik paket',[120,130,145],c=>'₺'+c)+'<p class="obLive" id="obLive"></p>',
+  on:()=>obStepperOn('s3',130,1,5000,5,v=>{const g=(tmp.perDay||20)/20*v;$('obLive').innerHTML='Bugünkü fiyatla ayda <b>'+TL(g*30)+'</b>, yılda <b>'+TL(g*365)+'</b> cebinde kalır.'}),
+  save:()=>{tmp.packPrice=obVal('s3',130,1,5000)}},
+ {k:'hedef',t:()=>'Bu parayla ne yapmak istersin?',s:'Bir hedef koyarsan biriktirdiğin her gün ona yaklaşırsın.',skip:1,
+  r:()=>'<div class="obChips">'+['Tatil','Yeni telefon','Konser','Kendime hediye'].map(c=>'<button type="button" class="obChip'+(tmp.goalName===c?' sel':'')+'" data-g="'+c+'">'+c+'</button>').join('')+'</div>'+
+    '<input type="text" class="dtin" id="s5a" maxlength="40" placeholder="ya da kendin yaz" enterkeyhint="next" autocomplete="off" aria-label="Hedefin" value="'+esc(tmp.goalName||'')+'">'+
+    '<input type="text" class="dtin" id="s5b" maxlength="12" placeholder="Kaç lira? Örn. 25.000" inputmode="numeric" autocomplete="off" aria-label="Hedef tutarı" value="'+(tmp.goalAmount?T(tmp.goalAmount):'')+'"><p class="obLive" id="obLive"></p>',
+  on:()=>{const up=()=>{const n=$('s5a').value.trim(),a=obVal('s5b',0,0,1e9);document.querySelectorAll('[data-g]').forEach(c=>c.classList.toggle('sel',c.dataset.g===n));
+      const g=Math.ceil(a/obDaily());$('obLive').innerHTML=a>0?'Sigaraya giden parayla <b>'+(g<60?g+' günde':g<730?Math.round(g/30)+' ayda':Math.round(g/365)+' yılda')+'</b> tamam.':''};
+    document.querySelectorAll('[data-g]').forEach(c=>c.onclick=()=>{$('s5a').value=$('s5a').value.trim()===c.dataset.g?'':c.dataset.g;up()});
+    $('s5a').oninput=up;$('s5b').oninput=up;$('s5b').onblur=()=>{const a=obVal('s5b',0,0,1e9);$('s5b').value=a?T(a):''};up()},
+  save:()=>{tmp.goalName=$('s5a').value.trim().slice(0,40);tmp.goalAmount=obVal('s5b',0,0,1e9)},clear:()=>{tmp.goalName='';tmp.goalAmount=0}},
+ {k:'neden',t:()=>'Neden bırakıyorsun?',s:'Canın çektiğinde nefes ekranında bunlar çıkacak. En çok kendi cümlen işe yarar.',
+  r:()=>'<div class="obChips" id="obRs"></div><div class="obAdd"><input type="text" class="dtin" id="r1" maxlength="120" placeholder="Kendi cümlen" enterkeyhint="done" autocomplete="off" aria-label="Kendi sebebin"><button type="button" id="rAdd">Ekle</button></div>',
+  on:()=>{const R=tmp.reasons=tmp.reasons||[],draw=()=>{$('obRs').innerHTML=[...OB_REASONS,...R.filter(r=>!OB_REASONS.includes(r))].map(r=>'<button type="button" class="obChip'+(R.includes(r)?' sel':'')+'" aria-pressed="'+R.includes(r)+'">'+esc(r)+'</button>').join('');
+      [...$('obRs').children].forEach(b=>b.onclick=()=>{const r=b.textContent,i=R.indexOf(r);if(i>=0)R.splice(i,1);else if(R.length>=6)return toast('En fazla 6 sebep');else R.push(r);draw()})};
+    const add=STEPS.addReason=()=>{const v=$('r1').value.trim().slice(0,120);if(!v)return;if(!R.includes(v)){if(R.length>=6)return toast('En fazla 6 sebep');R.push(v)}$('r1').value='';draw()};
+    $('rAdd').onclick=add;$('r1').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();e.stopPropagation();add()}};draw()},
+  save:()=>STEPS.addReason()}
+];
+const obStage=h=>{cancelAnimationFrame(obRaf);$('setupBody').innerHTML=h;$('setup').scrollTop=0};
+const obIn=c=>'obMain'+(c?' '+c:'')+' obIn'+(obDir<0?' obRev':'');
+function obInstall(){const app=inAppWeb();obStage('<div class="'+obIn()+'" style="padding-top:40px"><img class="obIcon" src="icons/icon-180.png" alt=""><h1 class="q">Önce Nefes\'i ana ekranına ekle</h1><p class="qs">Kayıtların ve bildirimlerin o simgeden açılan uygulamada çalışır. Kurulumu orada yapacaksın.</p><ol class="obSteps">'+
+   (app?'<li><span>'+OB_SVG.share+'</span><div>Bu sayfayı önce <b>Safari\'de aç</b>. Buradaki tarayıcı ana ekrana ekleyemiyor.</div></li>':'')+
+   '<li><span>'+OB_SVG.share+'</span><div><b>Paylaş</b>\'a dokun. Göremiyorsan önce <b>•••</b> menüsünü aç.</div></li><li><span>'+OB_SVG.add+'</span><div>Listeden <b>Ana Ekrana Ekle</b>\'yi seç, sonra <b>Ekle</b>.</div></li><li><img src="icons/icon-180.png" alt=""><div>Ana ekranındaki <b>Nefes</b> simgesinden aç.</div></li></ol></div>'+
+   '<div class="obFoot"><button type="button" class="txt" id="obWeb">Eklemeden tarayıcıda devam et</button></div>');
+  $('obWeb').onclick=()=>{obDir=1;obHello()}}
+function obHello(){obStage('<div class="'+obIn('mid')+'">'+obLung()+'<div class="obWhen" id="obWhen"></div><h1 class="q">Bıraktığın andan itibaren temizleniyorsun</h1><p class="qs">Birkaç kısa soruyla sana göre ayarlayalım. Bir dakika sürer, hepsini sonra değiştirebilirsin.</p></div>'+
+   '<div class="obFoot"><button type="button" class="pri" id="nx">Başlayalım</button><button type="button" class="txt" id="rsBtn">Daha önce kullandım, yedekten yükle</button></div>');
+  obPlay();$('nx').onclick=()=>{obDir=1;stp=0;drawStep()};$('rsBtn').onclick=restoreFlow}
+function drawStep(){
+  const st=STEPS[stp];if(!st)return obReady();
+  obStage('<div class="obTop"><button type="button" class="obBack" id="bk" aria-label="Geri">'+OB_SVG.back+'</button><div class="obBar" role="img" aria-label="Adım '+(stp+1)+' / '+STEPS.length+'">'+STEPS.map((x,i)=>'<i'+(i<=stp?' class="on"':'')+'></i>').join('')+'</div>'+(st.skip?'<button type="button" class="obSkip" id="sk">Geç</button>':'<span style="width:30px"></span>')+'</div>'+
+   '<div class="'+obIn()+'"><h1 class="q">'+st.t()+'</h1><p class="qs">'+st.s+'</p>'+st.r()+'</div><div class="obFoot"><button type="button" class="pri" id="nx">Devam</button></div>');
+  if(st.on)st.on();
+  const step=d=>{obDir=d;stp+=d;stp<0?(stp=0,obHello()):drawStep()};
+  $('nx').onclick=()=>{if(st.save)st.save();step(1)};
+  $('bk').onclick=()=>{if(st.save&&st.k!=='neden')st.save();step(-1)};
+  if($('sk'))$('sk').onclick=()=>{if(st.clear)st.clear();else tmp.name='';step(1)};
 }
-async function finish(){
-  Object.assign(S,tmp,{onboarded:true,seenVer:SURUM_NOTU.v});
+function obReady(){
+  const s=Math.max(0,(Date.now()-tmp.quitAt)/1000),nx=MS.find(m=>m[0]>s),ask=isStandalone()&&pushSupported()&&Notification.permission!=='denied';
+  obStage('<div class="obTop"><button type="button" class="obBack" id="bk" aria-label="Geri">'+OB_SVG.back+'</button></div><div class="'+obIn('mid')+'">'+obLung()+'<h1 class="q" style="margin-top:22px">Hazırsın'+(tmp.name?', '+esc(tmp.name):'')+'</h1><p class="qs">'+(s<60?'Sayacın çalışıyor. İlk değişim 20 dakika sonra.':'Şimdiden '+dur(s)+' sigarasızsın.')+'</p>'+
+   '<div class="obSum">'+(nx?'<div>Sıradaki eşiğin<b>'+nx[1]+' · '+SYS[nx[2]]+'</b></div>':'')+'<div>İlk ayda içmeyeceğin<b>'+T(tmp.perDay*30)+' sigara</b></div><div>Bir yılda cebinde<b>'+TL(obDaily()*365)+'</b></div></div>'+
+   (ask?'<p class="obNote">Bildirimleri açarsan eşik ve madalyalarında haber veririm. Bunun için adın, bırakma tarihin ve sigara bilgilerin Nefes sunucusunda tutulur.</p>':'')+'</div>'+
+   '<div class="obFoot"><button type="button" class="pri" id="nx">'+(ask?'Bildirimleri aç ve başla':'Başla')+'</button>'+(ask?'<button type="button" class="txt" id="no">Bildirimsiz başla</button>':'')+'</div>');
+  obPaint(lungProgress(s/D));
+  $('bk').onclick=()=>{obDir=-1;stp=STEPS.length-1;drawStep()};
+  $('nx').onclick=()=>finish(ask);if($('no'))$('no').onclick=()=>finish(false);
+}
+// Enter bir sonraki alana, o yoksa sonraki adıma geçirir
+$('setupBody').addEventListener('keydown',e=>{if(e.key!=='Enter'||e.target.tagName!=='INPUT')return;e.preventDefault();if(e.target.id==='s5a')return $('s5b').focus();e.target.blur();const n=$('nx');if(n&&!n.disabled)n.click()});
+function obStart(){stp=0;tmp={};obDir=0;$('setup').classList.add('open');preparePush();if(isIOS()&&!isStandalone())obInstall();else obHello()}
+let obDone=false;
+async function finish(push){
+  if(obDone)return;obDone=true;
+  const {name,w,...v}=tmp;Object.assign(S,v,{onboarded:true,seenVer:SURUM_NOTU.v});if(name)S.friend.myName=name;
+  if(push)pushEnable(); // iOS izni sadece dokunuşun içinde verir, bu yüzden kaydı beklemeden çağrılıyor
   await DB.set(S);
-  $('setup').classList.remove('open');$('app').classList.remove('hidden');
+  $('setup').classList.remove('open');$('setupBody').innerHTML='';$('app').classList.remove('hidden');
   $('tabbar').classList.remove('hidden');go('bugun');
   S.lastSeenAt=Date.now();DB.set(S);
   render();pickReason();
@@ -4110,7 +4241,7 @@ $('wipe').onclick=async()=>{if(confirm('Tüm kayıt silinecek ve kurulum ekranı
   {const wid=new URLSearchParams(location.search).get('w');
    if(wid&&/^[a-f0-9]{32}$/.test(wid)&&!isStandalone()&&!S.onboarded){widgetLanding(wid);return}}
   applyTheme();
-  if(!S.onboarded){$('setup').classList.add('open');drawStep()}
+  if(!S.onboarded)obStart();
   else{
     $('app').classList.remove('hidden');
     $('tabbar').classList.remove('hidden');go('bugun');
