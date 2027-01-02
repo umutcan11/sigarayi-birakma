@@ -1027,6 +1027,104 @@ html[data-theme="dark"] .sI.b{background:rgba(125,189,235,.14);color:#7DBDEB}
 .pfNote{display:flex;gap:9px;margin-top:12px;padding:11px 13px;border-radius:14px;background:var(--surface);font-size:12.5px;line-height:1.45;color:var(--sub)}
 .meCard b{display:block;font-size:16.5px}
 .meCard span{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+/* ---------- bağımlılık testi: 10 puanlık ölçek tek bir sigara, puan kadar yanıyor ---------- */
+.ftCig{display:flex;align-items:center;height:74px;margin:34px 0 8px;position:relative}
+.ftCig .fl{flex:0 0 20%;height:26px;border-radius:5px 0 0 5px;background:#D98B52}
+.ftCig .bd{flex:1;height:26px;display:grid;grid-template-columns:repeat(10,1fr);gap:2px;padding-left:2px}
+.ftCig .bd i{background:var(--cigB);transition:background .25s,opacity .25s}
+.ftCig .bd i:last-child{border-radius:0 3px 3px 0}
+.ftCig .bd i.on{background:linear-gradient(180deg,#F6B26B,#E0562B)}
+.ftCig .bd i.tip{box-shadow:0 0 18px 3px rgba(240,110,50,.65);animation:ftGlow 1.5s ease-in-out infinite}
+.ftCig.out .bd i.on{background:var(--ash)}
+.ftCig.out .bd i.tip{box-shadow:none;animation:none}
+.setup{--ash:#54625D}html[data-theme="light"] .setup{--ash:#9AA8A2}
+@keyframes ftGlow{50%{box-shadow:0 0 26px 7px rgba(240,110,50,.4)}}
+.ftSmk{position:absolute;bottom:52px;width:10px;height:10px;border-radius:50%;background:var(--muted);opacity:0;filter:blur(5px)}
+.ftCig.lit .ftSmk{animation:ftSmk 3s ease-out infinite}.ftCig.lit .ftSmk+.ftSmk{animation-delay:1s}.ftCig.lit .ftSmk+.ftSmk+.ftSmk{animation-delay:2s}
+.ftCig.out .ftSmk{animation:none}
+@keyframes ftSmk{0%{opacity:0;transform:none}25%{opacity:.5}100%{opacity:0;transform:translate(14px,-58px) scale(3.4)}}
+.ftSc{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.ftSc b{font-size:64px;font-weight:800;letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums}
+.ftSc b small{font-size:22px;font-weight:600;color:var(--muted);letter-spacing:0}
+.ftSc span{font-size:17px;font-weight:800;text-align:right;opacity:0;transition:opacity .4s}.ftCig.out+.ftSc span{opacity:1}
+.ftNow{opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s}
+.ftNow.on{opacity:1;transform:none}
+.ftH{font-size:23px;font-weight:800;letter-spacing:-.02em;line-height:1.25;margin-top:30px;text-wrap:balance}
+.ftH em{font-style:normal;color:var(--air)}
+.ftRows{margin-top:16px;background:var(--surface);border-radius:20px;padding:2px 18px}
+.ftRows div{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:13px 0;font-size:14px;color:var(--sub)}
+.ftRows div+div{border-top:1px solid var(--line)}
+.ftRows s{color:var(--muted);text-decoration-thickness:1px}
+.ftRows b{color:var(--air);font-weight:800;font-size:15px;text-align:right}
+.ftTip{margin-top:16px;font-size:14.5px;line-height:1.5;color:var(--sub);text-wrap:pretty}
+.ftTip a{color:var(--air);font-weight:800}
+.obBar.em i::after{background:#E0662F}
+/* günün görevi */
+.task.on{display:flex}
+.task{align-items:center;gap:14px;background:var(--surface);border-radius:20px;padding:15px 16px;margin-top:12px;box-shadow:var(--shadow);text-align:left}
+.task>div{flex:1;min-width:0}
+.task .tkL{font-size:13px;font-weight:600;color:var(--muted)}
+.task h2{font-size:17px;font-weight:800;letter-spacing:-.01em;line-height:1.25;margin-top:2px}
+.task p{font-size:14px;line-height:1.45;color:var(--sub);margin-top:4px;text-wrap:pretty}
+.tkB{flex:none;width:52px;height:52px;border-radius:50%;border:2px solid var(--air);color:var(--air);display:grid;place-items:center;transition:background .2s,color .2s}
+.tkB svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:0;opacity:.3;transition:opacity .2s}
+.task.done .tkB{background:var(--air);color:var(--onair)}
+.task.done .tkB svg{opacity:1}
+.task.pop .tkB svg{animation:tkDraw .4s .08s ease-out both}
+@keyframes tkDraw{from{stroke-dashoffset:24}}
+.task.pop .tkB{animation:tkPop .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes tkPop{0%{transform:scale(.8)}60%{transform:scale(1.14)}100%{transform:none}}
+.tkW{display:flex;gap:6px;margin-top:10px}.tkW i{width:8px;height:8px;border-radius:50%;background:var(--track)}.tkW i.on{background:var(--air)}.tkW i.now{box-shadow:0 0 0 2px var(--surface),0 0 0 3.5px var(--air)}
+/* ---------- Bugün: sade düzen ---------- */
+.tcell.cash{display:none}
+#app.tdA .reasonLine,#app.tdB .reasonLine,#app.tdA .todayMoney,#app.tdB .todayMoney,#app.tdA .tcell.h,#app.tdB .tcell.h,#app.tdA .lungPct,#app.tdA .phases,#app.tdB .phases,#app.tdA .now-card .lbl,#app.tdA .now-card .msg,#app.tdB .now-card .lbl{display:none!important}
+#app.tdA .tcell.cash,#app.tdB .tcell.cash{display:block}
+#app.tdA .todayGrid,#app.tdB .todayGrid{gap:0;background:var(--surface);border-radius:20px;box-shadow:var(--shadow);padding:13px 0}
+#app.tdA .tcell,#app.tdB .tcell{box-shadow:none;background:none;border-radius:0;padding:0 8px!important;text-align:center;order:1}
+#app.tdA .tcell.cash,#app.tdB .tcell.cash{order:2}#app.tdA .tcell.won,#app.tdB .tcell.won{order:3}
+#app.tdA .tcell+.tcell,#app.tdB .tcell+.tcell{border-left:1px solid var(--line)}
+#app.tdA .tcell:first-child,#app.tdB .tcell:first-child{border-left:0}
+#app.tdA .tcell b,#app.tdB .tcell b{font-size:20px!important}
+#app.tdA .tcell span,#app.tdB .tcell span{font-size:13px;margin-top:2px}
+#app.tdA .todayLbl,#app.tdB .todayLbl{font-size:13px;letter-spacing:0;text-transform:none;font-weight:600;margin:0 4px 8px}
+#app.tdA .todayLbl>span,#app.tdB .todayLbl>span{display:none}
+#app.tdA .frChip,#app.tdB .frChip{font-size:13px;letter-spacing:0;font-weight:700}
+#app.tdA .now-card,#app.tdB .now-card{border-radius:20px;padding:14px 16px!important;box-shadow:var(--shadow)}
+#app.tdA .now-card .nxt,#app.tdB .now-card .nxt{font-size:14px;color:var(--sub);margin-top:0}
+#app.tdA .now-card .nxt span:last-child,#app.tdB .now-card .nxt span:last-child{font-weight:700;color:var(--bone)}
+#app.tdA .thin,#app.tdB .thin{height:6px;border-radius:6px;background:var(--track)}#app.tdA .thin i,#app.tdB .thin i{border-radius:6px}
+#app.tdA .heroSide .count small,#app.tdB .heroSide .count small{text-transform:lowercase;letter-spacing:0;font-weight:700}
+/* A: akciğer ortada, sayı altında */
+#app.tdA .heroCard{background:none;box-shadow:none;padding:0!important;border-radius:0}
+#app.tdA .heroRow{flex-direction:column;gap:0}
+#app.tdA .heroRow .lungWrap{flex:none!important;width:min(66vw,262px,31vh);margin:0 auto}
+#app.tdA .heroSide{display:flex;align-items:baseline;justify-content:center;gap:12px;flex-wrap:wrap;overflow:visible;margin-top:2px}
+#app.tdA .heroSide .count{font-size:64px!important;line-height:1;display:flex;align-items:baseline;gap:8px}
+#app.tdA .heroSide .count small{display:inline;font-size:22px;margin:0;color:var(--bone)}
+#app.tdA .heroSide .clock{font-size:20px;margin:0;letter-spacing:0;color:var(--muted)}
+#app.tdA .lapse{max-width:330px;margin:6px auto 0}
+#app.tdA .lpRow{font-size:13px}
+/* B: sayı solda, akciğer sağda, görev yeşil kartta */
+#app.tdB .heroCard{background:none;box-shadow:none;padding:4px 2px 6px!important}
+#app.tdB .heroRow{flex-direction:row-reverse;align-items:center;gap:10px}
+#app.tdB .heroRow .lungWrap{flex:0 0 41%!important}
+#app.tdB .heroSide{text-align:left;overflow:visible}
+#app.tdB .heroSide .count{font-size:88px!important;line-height:.9}
+#app.tdB .heroSide .count[data-l="3"]{font-size:68px!important}#app.tdB .heroSide .count[data-l="4"]{font-size:52px!important}
+#app.tdB .heroSide .count small{font-size:22px;color:var(--bone);margin-top:8px}
+#app.tdB .heroSide .clock{font-size:20px;letter-spacing:0;margin-top:4px}
+#app.tdB .heroSide .lungPct{font-size:14px;letter-spacing:0;text-transform:none;text-align:left;font-family:inherit;margin-top:12px;font-weight:600}
+#app.tdB .heroSide .lungPct b{display:inline;font-size:14px;margin-left:5px}
+#app.tdB .heroCard{position:relative}#app.tdB .heroRow{align-items:flex-start}
+#app.tdB .lapse{position:absolute;right:2px;bottom:-4px;width:41%;margin:0;padding:0}#app.tdB .lpBar,#app.tdB .lpRow span{display:none}#app.tdB .lpRow{justify-content:center;margin:0}#app.tdB .lpRow button{font-size:13px;min-height:32px}
+#app.tdB .task{background:var(--cG);color:#fff;padding:18px;border-radius:24px}
+#app.tdB .task .tkL{color:rgba(255,255,255,.85)}#app.tdB .task h2{font-size:22px}#app.tdB .task p{color:rgba(255,255,255,.94);font-size:15px}
+#app.tdB .tkB{width:60px;height:60px;border-color:#fff;color:#fff}#app.tdB .task.done .tkB{background:#fff;color:var(--cG)}
+#app.tdB .tkW i{background:rgba(255,255,255,.3)}#app.tdB .tkW i.on{background:#fff}#app.tdB .tkW i.now{box-shadow:0 0 0 2px var(--cG),0 0 0 3.5px #fff}
+#app.tdB{--cG:#127A62}
+#app.tdB .now-card .msg{font-size:14px;margin:0 0 10px;-webkit-line-clamp:4}
+.wp{--bone:#EAF2EE;--air:#4CC29E;--muted:#9AAEA7;--ember:#F2A06B}
+@media (prefers-reduced-motion:reduce){.ftCig *,.task.pop .tkB,.task.pop .tkB svg{animation:none!important}.ftNow,.ftCig .bd i{transition:none}}
 </style>
 </head>
 <body>
@@ -1078,6 +1176,7 @@ html[data-theme="dark"] .sI.b{background:rgba(125,189,235,.14);color:#7DBDEB}
   <div class="sysStrip" id="sysStrip" hidden><div class="sysIcon beyin" id="sys-beyin"><svg viewBox="0 0 24 24"><path d="M9 4a3 3 0 0 0-3 3v1a5 5 0 0 0 5 5v6M15 4a3 3 0 0 1 3 3v1a5 5 0 0 1-5 5"/></svg><span class="sl">Beyin</span></div><div class="sysIcon akciger" id="sys-akciger"><svg viewBox="0 0 24 24"><path d="M9 21c-4-2-6-6-6-10a4 4 0 0 1 7-2.6A4 4 0 0 1 17 11c0 4-2 8-6 10z"/></svg><span class="sl">Akciğer</span></div><div class="sysIcon kalp" id="sys-kalp"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.3-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 19 12c0 4.7-7 9-7 9z"/></svg><span class="sl">Kalp</span></div><div class="sysIcon duyu" id="sys-duyu"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7z"/></svg><span class="sl">Duyu</span></div><div class="sysIcon cilt" id="sys-cilt"><svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0-6 6c0 4 6 12 6 12s6-8 6-12a6 6 0 0 0-6-6z"/></svg><span class="sl">Cilt</span></div><div class="sysIcon enerji" id="sys-enerji"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg><span class="sl">Enerji</span></div><div class="sysIcon risk" id="sys-risk"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/></svg><span class="sl">Risk</span></div></div>
 </div>
 
+<div class="task" id="task" data-pg="bugun"></div>
 <div class="now-card" data-pg="bugun">
   <div class="sinceCard" id="sinceCard" hidden></div>
   <div class="lbl" id="nowLbl">Şu an</div>
@@ -1091,7 +1190,8 @@ html[data-theme="dark"] .sI.b{background:rgba(125,189,235,.14);color:#7DBDEB}
   <div class="todayGrid">
     <div class="tcell"><b id="tNot">0</b><span>sigara içmedin</span></div>
     <div class="tcell h"><b id="tLung">+0</b><span id="tLungK">akciğer bugün</span></div>
-    <div class="tcell"><b id="tCrave">0</b><span>krizi atlattın</span></div>
+    <div class="tcell cash"><b id="tCash">₺0</b><span>cebinde</span></div>
+    <div class="tcell won"><b id="tCrave">0</b><span>krizi atlattın</span></div>
   </div>
   <div class="todayMoney" id="todayMoney"><div class="tmRow"><span>Bugün cebinde <b id="tMoney">₺0</b></span><span><span id="tAllLbl">toplam</span> <b id="tMoneyAll">₺0</b></span></div><div class="kumb" id="kumb" hidden></div></div>
   <div class="riskLine" id="tRisk" hidden></div>
@@ -1215,6 +1315,9 @@ html[data-theme="dark"] .sI.b{background:rgba(125,189,235,.14);color:#7DBDEB}
     <div class="ppAsk" id="ppAsk" hidden></div>
     <div class="row"><label for="lk">Ömür hesabı</label><select id="lk"><option value="17">Erkek · sigara başına 17 dk</option><option value="22">Kadın · sigara başına 22 dk</option></select></div>
   </div>
+</div></details>
+<details class="sec" id="sec-ft"><summary><span class="sT">Bağımlılık testin</span><span class="sS" id="ss-ft"></span></summary><div class="sBody">
+  <div class="psm" style="margin:0 0 10px">Fagerström testi, 10 üzerinden. Bırakmadan önceki dönemini ölçer.</div><div class="sBar"><button id="ftBtn" type="button"></button></div>
 </div></details>
 <details class="sec" id="sec-para"><summary><span class="sT">Para</span><span class="sS" id="ss-para"></span></summary><div class="sBody">
   <div class="panel open">
@@ -1368,7 +1471,7 @@ const D=86400,H=3600,Y=365*D;
 // Veri servisi sabit: kendi Cloudflare Worker'ın. Ayarlardan girilmez.
 const WORKER_URL='https://sigara-birakma.utkun.workers.dev/';
 // Sürüm notu: sw.js'teki NOT ile aynı. Güncellemeden sonraki ilk açılışta bir kez gösterilir.
-const SURUM_NOTU={v:'v33',t:'Yeni kurulum ekranları hazır. Arkadaşların Nefes\'i artık daha kolay kuracak.'};
+const SURUM_NOTU={v:'v34',t:'Bağımlılık testi, günlük görev ve daha sade bir Bugün sayfası geldi.'};
 const AUTO_DEFAULTS={
   everyDays:7,
   hour:9,
@@ -1793,7 +1896,7 @@ function obHello(){obStage('<div class="'+obIn('mid')+'">'+obLung()+'<div class=
    '<div class="obFoot"><button type="button" class="pri" id="nx">Başlayalım</button><button type="button" class="txt" id="rsBtn">Daha önce kullandım, yedekten yükle</button></div>');
   obPlay();$('nx').onclick=()=>{obDir=1;stp=0;drawStep()};$('rsBtn').onclick=restoreFlow}
 function drawStep(){
-  const st=STEPS[stp];if(!st)return obReady();
+  const st=STEPS[stp];if(!st)return obTest();
   obStage('<div class="obTop"><button type="button" class="obBack" id="bk" aria-label="Geri">'+OB_SVG.back+'</button><div class="obBar" role="img" aria-label="Adım '+(stp+1)+' / '+STEPS.length+'">'+STEPS.map((x,i)=>'<i'+(i<=stp?' class="on"':'')+'></i>').join('')+'</div>'+(st.skip?'<button type="button" class="obSkip" id="sk">Geç</button>':'<span style="width:30px"></span>')+'</div>'+
    '<div class="'+obIn()+'"><h1 class="q">'+st.t()+'</h1><p class="qs">'+st.s+'</p>'+st.r()+'</div><div class="obFoot"><button type="button" class="pri" id="nx">Devam</button></div>');
   if(st.on)st.on();
@@ -1802,6 +1905,8 @@ function drawStep(){
   $('bk').onclick=()=>{if(st.save&&st.k!=='neden')st.save();step(-1)};
   if($('sk'))$('sk').onclick=()=>{if(st.clear)st.clear();else tmp.name='';step(1)};
 }
+function obTest(){const last=()=>{stp=STEPS.length-1;drawStep()};if(tmp.ftnd)return obReady();
+  ftStart({per:tmp.perDay||20,quitAt:tmp.quitAt,back:last,skipT:'Sonra yaparım',skip:()=>{obDir=1;obReady()},done:r=>{tmp.ftnd=r;obDir=1;obReady()}})}
 function obReady(){
   const s=Math.max(0,(Date.now()-tmp.quitAt)/1000),nx=MS.find(m=>m[0]>s),ask=isStandalone()&&pushSupported()&&Notification.permission!=='denied';
   obStage('<div class="obTop"><button type="button" class="obBack" id="bk" aria-label="Geri">'+OB_SVG.back+'</button></div><div class="'+obIn('mid')+'">'+obLung()+'<h1 class="q" style="margin-top:22px">Hazırsın'+(tmp.name?', '+esc(tmp.name):'')+'</h1><p class="qs">'+(s<60?'Sayacın çalışıyor. İlk değişim 20 dakika sonra.':'Şimdiden '+dur(s)+' sigarasızsın.')+'</p>'+
@@ -1826,6 +1931,100 @@ async function finish(push){
   S.lastSeenAt=Date.now();DB.set(S);
   render();pickReason();
 }
+
+/* ---------- bağımlılık testi ----------
+ * Fagerström testi. 6 madde, 0-10 puan (0-2 çok düşük, 3-4 düşük, 5 orta, 6-7 yüksek, 8-10 çok yüksek).
+ * Günlük sigara sayısı zaten bilindiği için o madde sorulmaz. Cevaplar bırakmadan önceki dönem içindir. */
+const FT_Q=[
+ {t:'Uyandıktan ne kadar sonra ilk sigaranı yakıyordun?',o:[['İlk 5 dakikada',3],['6-30 dakika',2],['31-60 dakika',1],['1 saatten sonra',0]]},
+ {t:'Yasak olan yerlerde içmemek zor geliyor muydu?',s:'Sinema, otobüs ya da hastane gibi.',o:[['Evet',1],['Hayır',0]]},
+ {t:'Hangi sigaradan vazgeçmek en zoruydu?',o:[['Sabahın ilk sigarası',1],['Başka biri',0]]},
+ {t:'Sabah ilk saatlerde, günün kalanından daha sık mı içiyordun?',o:[['Evet',1],['Hayır',0]]},
+ {t:'Yataktan çıkamayacak kadar hastayken de içiyor muydun?',o:[['Evet',1],['Hayır',0]]}];
+const ftLevel=p=>p<=2?'Çok düşük':p<=4?'Düşük':p===5?'Orta':p<=7?'Yüksek':'Çok yüksek';
+const ftPer=n=>n<=10?0:n<=20?1:n<=30?2:3;
+const ftScore=(a,per)=>FT_Q.reduce((t,q,i)=>t+q.o[a[i]][1],ftPer(per));
+const ftCig=()=>'<div class="ftCig" id="ftCig" aria-hidden="true"><div class="fl"></div><div class="bd">'+'<i></i>'.repeat(10)+'</div><span class="ftSmk"></span><span class="ftSmk"></span><span class="ftSmk"></span></div>';
+let FT=null,ftT=[];
+const BUGUN='A';
+const ftClear=()=>{ftT.forEach(clearTimeout);ftT=[]},ftLater=(f,ms)=>ftT.push(setTimeout(f,reduceMotion()?0:ms));
+// uçtan içeri n dilim yanar
+function ftBurn(n,cb){const c=$('ftCig');if(!c)return;const b=[...c.querySelectorAll('.bd i')].reverse(),sm=c.querySelectorAll('.ftSmk');c.classList.add('lit');
+  for(let i=0;i<=n;i++)ftLater(()=>{if(!c.isConnected)return;b.forEach((e,j)=>{e.classList.toggle('on',j<i);e.classList.toggle('tip',i>0&&j===i-1)});
+    sm.forEach(e=>e.style.right=((Math.max(1,i)-.5)*8)+'%');if(cb)cb(i)},i*170)}
+// o: {per, quitAt, back, skip, skipT, done}
+function ftStart(o){FT=Object.assign({a:[]},o);ftIntro()}
+function ftIntro(){ftClear();obStage((FT.back?'<div class="obTop"><button type="button" class="obBack" id="bk" aria-label="Geri">'+OB_SVG.back+'</button></div>':'')+
+   '<div class="'+obIn('mid')+'" style="text-align:left">'+ftCig()+'<h1 class="q" style="margin-top:22px">Sigara sana ne kadar tutunmuştu?</h1><p class="qs">Doktorların kullandığı Fagerström testi. 5 dokunuş, 30 saniye. Sonunda nereden nereye geldiğini göreceksin.</p></div>'+
+   '<div class="obFoot"><button type="button" class="pri" id="nx">Teste başla</button><button type="button" class="txt" id="sk">'+FT.skipT+'</button></div>');
+  ftBurn(6);$('nx').onclick=()=>{obDir=1;ftQ(0)};$('sk').onclick=()=>{ftClear();FT.skip()};if($('bk'))$('bk').onclick=()=>{ftClear();obDir=-1;FT.back()}}
+function ftQ(i){ftClear();const q=FT_Q[i];
+  obStage('<div class="obTop"><button type="button" class="obBack" id="bk" aria-label="Geri">'+OB_SVG.back+'</button><div class="obBar em" role="img" aria-label="Soru '+(i+1)+' / '+FT_Q.length+'">'+FT_Q.map((x,j)=>'<i'+(j<=i?' class="on"':'')+'></i>').join('')+'</div><span style="width:30px"></span></div>'+
+   '<div class="'+obIn()+'"><h1 class="q">'+q.t+'</h1>'+(q.s?'<p class="qs">'+q.s+'</p>':'')+'<div class="opts">'+q.o.map((x,j)=>'<button type="button" class="opt'+(FT.a[i]===j?' sel':'')+'" data-a="'+j+'">'+x[0]+'</button>').join('')+'</div></div>');
+  let hit=false;
+  document.querySelectorAll('#setupBody .opt').forEach(b=>b.onclick=()=>{if(hit)return;hit=true;FT.a[i]=+b.dataset.a;document.querySelectorAll('#setupBody .opt').forEach(x=>x.classList.toggle('sel',x===b));
+    obDir=1;setTimeout(()=>{if(i+1<FT_Q.length)ftQ(i+1);else ftResult({a:FT.a.slice(),score:ftScore(FT.a,FT.per),per:FT.per,at:Date.now()})},reduceMotion()?0:230)});
+  $('bk').onclick=()=>{obDir=-1;i?ftQ(i-1):ftIntro()}}
+function ftResult(r,view){ftClear();const o=FT,sec=Math.max(0,(Date.now()-o.quitAt)/1000),g=Math.floor(sec/D),hi=r.score>=6,p0=FT_Q[0].o[r.a[0]];
+  const head=g<1?(hi?'Zor olanı seçtin. <em>Buradan sadece aşağı iniliyor.</em>':'İyi bir başlangıç noktası. <em>Artık hiç beslemiyorsun.</em>')
+    :hi?'Bu puanla <em>'+gunTxt(g)+'</em> dayandın. Zor olanı yapıyorsun.':r.score>=3?'O günden beri <em>'+gunTxt(g)+'</em> geçti. Bağ her gün biraz daha gevşiyor.':'Zaten gevşekti. <em>'+gunTxt(g)+'</em> önce tamamen bıraktın.';
+  const rows=g<1?[]:[['Günde '+T(r.per)+' sigara','bugün 0'],[r.a[0]===3?'Uyanınca 1 saatten sonra':'Uyanınca '+p0[0].toLocaleLowerCase('tr-TR')+(r.a[0]?' içinde':''),gunTxt(g)+'dür hiç']];
+  if(g>=1)rows.push(['Vücudunda sürekli nikotin',sec>=3*D?'kalmadı':'azalıyor'],['Sigaraya giden para',TL(spentNom())+' cebinde']);
+  const tip=g<1?(r.a[0]<=1?'En riskli anın sabah uyanınca. Yarın kalkar kalkmaz önce bir bardak su iç, sonra yüzünü yıka. ':'İstek gelince "Canım çekiyor"a bas. Birkaç dakikada söner. '):'';
+  const alo='<a href="tel:171">ALO 171</a>',help=!hi?'':g<3?'Yüksek puanda doktorun vereceği ilaç ya da nikotin bandı işi kolaylaştırabilir. '+alo+' seni sigara bırakma polikliniğine yönlendirir.':g<30?'Zorlandığın bir gün olursa '+alo+' 7 gün 24 saat açık.':'';
+  obStage('<div class="'+obIn()+'" style="padding-top:30px"><p class="qs" style="margin:0">'+(g<1?'Başlangıç puanın':'Bıraktığın gün')+'</p>'+ftCig()+'<div class="ftSc"><b><i id="ftN" style="font-style:normal">0</i><small> / 10</small></b><span>'+ftLevel(r.score)+' bağımlılık</span></div>'+
+   '<div class="ftNow" id="ftNow"><h2 class="ftH">'+head+'</h2>'+(rows.length?'<div class="ftRows">'+rows.map(x=>'<div><s>'+x[0]+'</s><b>'+x[1]+'</b></div>').join('')+'</div>':'')+(tip||help?'<p class="ftTip">'+tip+help+'</p>':'')+'<p class="obNote" style="text-align:left">Bu kısa bir tarama testi, tıbbi tanı değil.</p></div></div>'+
+   '<div class="obFoot"><button type="button" class="pri" id="nx">'+(view?'Kapat':o.back?'Devam':'Harika')+'</button></div>');
+  ftBurn(r.score,i=>{if($('ftN'))$('ftN').textContent=i});
+  ftLater(()=>{const c=$('ftCig');if(c)c.classList.add('out');if($('ftNow'))$('ftNow').classList.add('on')},r.score*170+1100);
+  $('nx').onclick=()=>{ftClear();o.done(r)}}
+// kurulumu bitmiş kişide uygulamanın üstünde açılır
+const ftClose=()=>{$('setup').classList.remove('open');$('setupBody').innerHTML='';FT=null};
+function ftOpen(){obDir=0;$('setup').classList.add('open');ftStart({per:S.perDay,quitAt:S.quitAt,skipT:'Şimdi değil',skip:ftClose,
+  done:async r=>{S.ftnd=r;await DB.set(S);ftClose();renderFt();toast('Testin kaydedildi. Ayarlar\'da duruyor');syncDevice(true)}})}
+function ftShow(){if(!S.ftnd)return ftOpen();obDir=0;FT={per:S.ftnd.per,quitAt:S.quitAt,done:ftClose};$('setup').classList.add('open');ftResult(S.ftnd,true)}
+// Test yapılana kadar her açılışta sorulur. Kriz, mektup ya da bildirimden gelen bir ekran açıkken araya girmez.
+function ftAsk(){if(S.ftnd||!S.onboarded)return;setTimeout(()=>{if(S.ftnd||document.hidden||$('setup').classList.contains('open')||['veil','sheet','bizSheet','mPop'].some(i=>{const e=$(i);return e&&(e.classList.contains('open')||e.classList.contains('on'))})||Date.now()-deepAt<60e3)return;
+  const ae=document.activeElement;if(ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName))return;ftOpen()},1200)}
+function renderFt(){const r=S.ftnd;$('ss-ft').textContent=r?r.score+'/10 · '+ftLevel(r.score).toLocaleLowerCase('tr-TR'):'Yapılmadı';$('ftBtn').textContent=r?'Sonucu gör':'Teste başla'}
+// bekleyen test için hatırlatmalar: günde üç kez, test yapılınca plandan düşer
+const FT_PUSH=[['Testin seni bekliyor','5 dokunuş, 30 saniye. Sigara sana ne kadar tutunmuştu, gör.'],['30 saniyen var mı?','Bağımlılık testini yap, bıraktığın günle bugünü yan yana gör.'],['Puanın kaç?','Bağımlılık testin hâlâ açık. Yapınca bir daha sormayacağım.']];
+
+/* ---------- günün görevi ---------- */
+const TASKS=[
+ ['Evi temizle','Sigara, çakmak ve küllükleri at. Gözünün önünde olmayanı daha az ararsın.'],
+ ['Sabahını değiştir','Kalkınca önce bir bardak su iç. Kahveni her zamankinden farklı bir yerde iç.'],
+ ['Dalgayı izle','İstek gelince kovma. Göğsünde mi, boğazında mı, yerini bul. Yükselip inişini izle.'],
+ ['Birine söyle','Bıraktığını bir kişiye daha söyle. Zor anında arayabileceğin biri olsun.'],
+ ['Ağzını oyala','Yanına sakız ya da çekirdek al. Elin ve ağzın boş kalmasın.'],
+ ['10 dakika yürü','Canın çektiğinde ya da bugün herhangi bir saatte. Kısa bir yürüyüş isteği azaltıyor.'],
+ ['En zor anını seç','Bu hafta en çok nerede zorlandın? O an yine gelirse ne yapacağına şimdi karar ver.'],
+ ['"Hayır"ını hazırla','Biri sigara uzatırsa ne diyeceksin? Kısa olsun: "Kullanmıyorum."'],
+ ['Kokuyu fark et','Montunu ya da odanı kokla. Bırakmadan önceki kokuyu hatırla.'],
+ ['Düşünceye ad ver','"Bir taneden bir şey olmaz" aklına gelirse ona sadece "bir düşünce" de ve geç.'],
+ ['Kendine bir şey al','Biriken paradan küçük bir şey seç. O para sigaraya gidecekti.'],
+ ['Yavaş nefes ver','Bugün gerildiğinde dört kez uzun uzun nefes ver. Omuzların insin.'],
+ ['Sebebini oku','Neden bıraktığını bir kez yüksek sesle oku. Eksikse bir cümle ekle.'],
+ ['Riskli yere hazırlan','Arkadaş ortamı ya da balkon. Gitmeden önce ne içeceğini ve nerede duracağını seç.'],
+ ['Merdiveni dene','Bir kat merdiveni durmadan çık. Nefesine bak.'],
+ ['Molanı yenile','Sigara molasının yerine 5 dakikalık yeni bir mola koy. Pencere, çay ya da müzik.'],
+ ['Birine teşekkür et','Bu süreçte yanında olan birine tek cümlelik bir mesaj at.'],
+ ['İsteğe puan ver','Bugün gelen isteğe 1 ile 5 arası puan ver. İlk günlerle karşılaştır.'],
+ ['Erken yat','Bu gece yarım saat erken yat. Yorgunken istek daha zor gelir.'],
+ ['Tadına var','Bugün bir şeyi yavaş ye. Tadını bırakmadan önceyle karşılaştır.'],
+ ['Eski sana yaz','Bırakmadan önceki sana tek bir cümle söyle. Ne bilse iyi olurdu?']];
+const dayKey=t=>{const d=new Date(t);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const taskNo=()=>{const a=new Date(S.quitAt),b=new Date();a.setHours(12,0,0,0);b.setHours(12,0,0,0);return Math.max(0,Math.round((b-a)/864e5))};
+let tkKey='';
+function renderTask(force){const n=taskNo(),k=dayKey(Date.now()),dn=!!(S.tasks||{})[k],key=k+n+dn;if(!force&&key===tkKey)return;tkKey=key;
+  const t=TASKS[n%TASKS.length],c=$('task'),w=[];for(let i=6;i>=0;i--){const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-i);w.push('<i class="'+((S.tasks||{})[dayKey(d)]?'on':'')+(i?'':' now')+'"></i>')}
+  c.classList.toggle('done',dn);c.innerHTML='<div><div class="tkL">'+(dn?'Bugünkü görev tamam':'Bugünün görevi')+'</div><h2>'+t[0]+'</h2><p>'+(dn?'Yarın yenisi gelecek.':t[1])+'</p><div class="tkW" role="img" aria-label="Son 7 günde '+w.filter(x=>x.includes('on"')||x.includes('on ')).length+' görev">'+w.join('')+'</div></div><button type="button" class="tkB" id="tkB" aria-pressed="'+dn+'" aria-label="'+(dn?'Görevi geri al':'Görevi tamamla')+'"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.6 4.6L19 7.5"/></svg></button>';
+  $('tkB').onclick=async()=>{const s=S.tasks=Object.assign({},S.tasks);if(s[k])delete s[k];else s[k]=1;
+    Object.keys(s).sort().slice(0,-60).forEach(x=>delete s[x]);renderTask(true);if(s[k]){c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop')}await DB.set(S)}}
+// Bugün düzeni: 'A' akciğer ortada, 'B' görev önde, '' eski düzen
+function todayLayout(v){const a=$('app');a.classList.toggle('tdA',v==='A');a.classList.toggle('tdB',v==='B');
+  const nc=document.querySelector('.now-card'),td=document.querySelector('.todaySec'),tk=$('task'),ch=document.querySelector('.todayLbl'),hero=document.querySelector('.hero');
+  td.parentNode.insertBefore(tk,v?nc:nc.nextSibling);if(v)hero.insertBefore(ch,hero.firstChild);else td.insertBefore(ch,td.firstChild)}
 
 /* ---------- çizimler ---------- */
 function ring(pct,label){
@@ -2339,7 +2538,7 @@ function applyTheme(){const t=S.theme||'sistem',d=t==='koyu'||(t==='sistem'&&dar
 if(darkMQ.addEventListener)darkMQ.addEventListener('change',applyTheme);
 /* v20: akciğer zaman akışı. Açılışta bırakış gününden bugüne 15 saniyede temizlenir, sonra gerçek hızla sürer.
    "İleriyi önizle" önündeki haftayı oynatır. Uygulamadan çıkıp girince gerçek duruma döner. */
-const LAPSE_MS=15000,PREV_MS=45000,PREV_D=7;
+const LAPSE_MS=15000,PREV_MS=12000,PREV_D=7;
 let lapse={mode:'real',t0:0};
 function lapseOn(){return S.lungLapse!==false&&!reduceMotion()}
 function lungDays(p){if(p<=0)return 0;for(let i=1;i<LUNG_ANCHORS.length;i++){const [d0,p0]=LUNG_ANCHORS[i-1],[d1,p1]=LUNG_ANCHORS[i];if(p<=p1)return d0+(d1-d0)*(p-p0)/(p1-p0)}return LUNG_ANCHORS[LUNG_ANCHORS.length-1][0]}
@@ -2349,7 +2548,7 @@ function lapseReal(){lapse={mode:'real',t0:0}}
 const eio=k=>k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
 function lapseDays(){const r=realDays(),pr=lungProgress(r);
   if(lapse.mode==='replay'){const k=(Date.now()-lapse.t0)/LAPSE_MS;if(k>=1){lapse.mode='real';return r}return lungDays(pr*Math.max(0,k))}
-  if(lapse.mode==='preview'){const k=Math.min(1,(Date.now()-lapse.t0)/PREV_MS),pf=lungProgress(r+PREV_D);return lungDays(pr+(pf-pr)*eio(k))}
+  if(lapse.mode==='preview'){const k=Math.min(1,(Date.now()-lapse.t0)/PREV_MS),pf=lungProgress(r+PREV_D);return lungDays(pr+(pf-pr)*(1-Math.pow(1-k,1.5)))}
   return r}
 setInterval(()=>{if(lapse.mode==='real'||introRunning||!S.onboarded||document.hidden)return;const h=document.querySelector('.hero[data-pg="bugun"]');if(!h||!h.classList.contains('on'))return;const vd=lapseDays();updateLung(vd);renderLapse(vd)},250);
 function renderLapse(vd){const box=$('lapse');if(!box)return;const r=realDays(),span=r+PREV_D,pv=lapse.mode==='preview';
@@ -2361,6 +2560,7 @@ function renderLapse(vd){const box=$('lapse');if(!box)return;const r=realDays(),
   else if(pv){const k=Math.min(1,(Date.now()-lapse.t0)/PREV_MS);$('lpTxt').innerHTML='<b>Önizleme</b> · '+(k<1?'önündeki hafta oynuyor':'1 hafta sonra böyle olacak')+' · %'+p;b.textContent='Bugüne dön';b.hidden=false}
   else{$('lpTxt').innerHTML='Bugün <b>%'+p+'</b> temiz · her gün daha da açılıyor';b.textContent='İleriyi önizle';b.hidden=!lapseOn()}
 }
+todayLayout(BUGUN);
 function render(){
   const sec=Math.max(0,(Date.now()-S.quitAt)/1000),days=sec/D;
   $('days').firstChild.nodeValue=Math.floor(days);$('days').dataset.l=String(Math.floor(days)).length;
@@ -2927,11 +3127,12 @@ function go(pg){
   if(pg==='ilerleme')renderProgress(true);
   if(pg==='vucut'){bnKey='';renderBody(true);renderBodyNow()}
   if(pg==='para')renderMoney(true);
-  if(pg==='ayarlar'){fillSettings();renderSettings(true);renderThemeBox();renderMeCard()}
+  if(pg==='ayarlar'){fillSettings();renderSettings(true);renderThemeBox();renderMeCard();renderFt()}
   if(lungRig)lungRig.kick();
 }
 document.querySelectorAll('.tabbar button').forEach(b=>b.onclick=()=>go(b.dataset.go));
 document.querySelector('.now-card').onclick=()=>go('vucut');
+$('ftBtn').onclick=ftShow;
 $('bzX').onclick=closeBiz;$('bizSheet').onclick=e=>{if(e.target.id==='bizSheet')closeBiz()};
 $('bzBody').addEventListener('focusout',()=>setTimeout(()=>{if(bzLate)bizRefresh()},400));
 $('bzTabs').onclick=e=>{const t=e.target.dataset&&e.target.dataset.t;if(!t)return;bzTab=t;bzEdit=null;renderBizSheet()};
@@ -2997,6 +3198,7 @@ function renderToday(sec,days,nom){
      tc.hidden=false;$('tipMore').onclick=()=>tc.classList.toggle('open');$('tipOk').onclick=async()=>{S.tips.kahve=Date.now();tc.hidden=true;await DB.set(S)}}
    else if(!show)tc.hidden=true}
   // sonra para
+  $('tCash').textContent=TL(nom);renderTask(false);
   $('tMoney').textContent=TL(Math.max(0,S.perDay/20*S.packPrice*(hrs/24)-slT*S.packPrice/20));
   {const F=S.friend,fd=F.on&&F.daily>0&&F.quitAt?F.daily*Math.max(0,Date.now()-F.quitAt)/D/1000:0,k=$('kumb');
    if(fd>0){const tot=nom+fd,goal=S.goalAmount>0?S.goalAmount:0,base=Math.max(goal,tot);
@@ -3280,6 +3482,8 @@ function buildSchedule(){
       out.push({at,title:'Zor saat yaklaşıyor',tag:'risk',body:'Genelde '+rw.rng+' arası zorlanıyorsun. Gelirse uygulamayı aç, nefes ekranı 3 dakikada geçirir.'});
     }
   }
+  if(!S.ftnd)for(let k=0;k<14;k++)[[12,15],[16,15],[19,40]].forEach(([h,m],i)=>{const d=new Date();d.setDate(d.getDate()+k);d.setHours(h,m,0,0);const at=d.getTime();
+    if(at<=now||near(at,20*60e3))return;const t=FT_PUSH[(k+i)%3];out.push({at,title:t[0],tag:'bagim',body:t[1]})});
   return out.sort((a,b)=>a.at-b.at).slice(0,300);
 }
 // Service worker kaydı. Uygulama yeni açıldıysa kısa süre bekler, yoksa null.
@@ -3324,7 +3528,7 @@ function syncDevice(force){
 async function syncOnce(force,keep){
   if(!(S.push.on||S.widget.on||S.friend.on)||!navigator.onLine)return;
   const swv=!S.push.on?0:keep&&swvLast?swvLast:swvLast=await swVersion();
-  const hash=JSON.stringify([swv,devState(),S.push.on,S.push.ms,S.push.daily,S.push.risk,S.push.upd,S.push.badge,S.push.friend,S.friend.on,S.friend.myName,S.push.hour,S.widget.on,new Date().toDateString(),new Date().getTimezoneOffset(),S.log.length]);
+  const hash=JSON.stringify([S.ftnd?1:0,swv,devState(),S.push.on,S.push.ms,S.push.daily,S.push.risk,S.push.upd,S.push.badge,S.push.friend,S.friend.on,S.friend.myName,S.push.hour,S.widget.on,new Date().toDateString(),new Date().getTimezoneOffset(),S.log.length]);
   if(!force&&hash===S.push.lastHash&&Date.now()-S.push.lastSync<12*3600e3)return;
   let push=null,half=false;
   try{
@@ -4256,13 +4460,14 @@ $('wipe').onclick=async()=>{if(confirm('Tüm kayıt silinecek ve kurulum ekranı
     renderPushLost();
     // kurulumu bitmiş biri bu notu görmediyse güncelleme gelmiş demektir (yeni kurulum finish() içinde işaretlenir)
     if(S.seenVer!==SURUM_NOTU.v){S.seenVer=SURUM_NOTU.v;DB.set(S);setTimeout(()=>showUndo(SURUM_NOTU.t,null,'Tamam'),1800)}
+    ftAsk();
   }
   setInterval(()=>{if(!S.onboarded)return;render();renderBodyNow();if(lungRig)lungRig.kick();if(Date.now()-mcAt>5000){mcAt=Date.now();medalCheck()}if(S.friend.on||S.friend.invite){friendFetch(false);renderFriendUI()}},1000);
   // arka plana giderken son bakış anını kaydet, geri gelince aradan beri olanı canlandır
   document.addEventListener('visibilitychange',()=>{
     if(!S.onboarded)return;
     if(document.hidden){S.lastSeenAt=Date.now();DB.set(S);syncFlush();return}
-    pickReason();playIntro();maybeAutoCheck();syncDevice(false);cloudBackup(false);friendFetch(true);renderPushLost();checkFresh();
+    pickReason();playIntro();maybeAutoCheck();syncDevice(false);cloudBackup(false);friendFetch(true);renderPushLost();checkFresh();ftAsk();
   });
 })();
 
