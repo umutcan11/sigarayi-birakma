@@ -15,10 +15,10 @@
  * SÜRÜM NUMARASI: nefes.html'i her güncellediğinde bu sayıyı artır.
  * Artırmazsan telefonlar eski sürümü göstermeye devam edebilir.
  */
-const SURUM = 'nefes-v35';
+const SURUM = 'nefes-v36';
 // Sürüm notu: worker bu satırı okuyup abonelere "Nefes güncellendi" bildirimi
 // gönderiyor. Her güncellemede SURUM'u artır ve buraya kısa bir not yaz.
-const NOT = 'İleriyi önizle artık hangi günde olduğunu da gösteriyor.';
+const NOT = 'İkinizin artık kendi sayfası var. Ayarlar Bugün sayfasının sağ üstüne taşındı.';
 
 const KABUK = [
   './',
