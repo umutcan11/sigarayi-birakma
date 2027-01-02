@@ -1123,6 +1123,8 @@ html[data-theme="dark"] .sI.b{background:rgba(125,189,235,.14);color:#7DBDEB}
 #app.tdB .tkW i{background:rgba(255,255,255,.3)}#app.tdB .tkW i.on{background:#fff}#app.tdB .tkW i.now{box-shadow:0 0 0 2px var(--cG),0 0 0 3.5px #fff}
 #app.tdB{--cG:#127A62}
 #app.tdB .now-card .msg{font-size:14px;margin:0 0 10px;-webkit-line-clamp:4}
+.heroSide.pv .count,.heroSide.pv .count small,.heroSide.pv .clock{color:var(--ember)!important}
+.lpRow span{line-height:1.4}.lpRow span b:first-child{margin:0;padding:0}
 .wp{--bone:#EAF2EE;--air:#4CC29E;--muted:#9AAEA7;--ember:#F2A06B}
 @media (prefers-reduced-motion:reduce){.ftCig *,.task.pop .tkB,.task.pop .tkB svg{animation:none!important}.ftNow,.ftCig .bd i{transition:none}}
 </style>
@@ -1471,7 +1473,7 @@ const D=86400,H=3600,Y=365*D;
 // Veri servisi sabit: kendi Cloudflare Worker'ın. Ayarlardan girilmez.
 const WORKER_URL='https://sigara-birakma.utkun.workers.dev/';
 // Sürüm notu: sw.js'teki NOT ile aynı. Güncellemeden sonraki ilk açılışta bir kez gösterilir.
-const SURUM_NOTU={v:'v34',t:'Bağımlılık testi, günlük görev ve daha sade bir Bugün sayfası geldi.'};
+const SURUM_NOTU={v:'v35',t:'İleriyi önizle artık günü, saati ve tarihi de ileri sarıyor.'};
 const AUTO_DEFAULTS={
   everyDays:7,
   hour:9,
@@ -2548,16 +2550,20 @@ function lapseReal(){lapse={mode:'real',t0:0}}
 const eio=k=>k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
 function lapseDays(){const r=realDays(),pr=lungProgress(r);
   if(lapse.mode==='replay'){const k=(Date.now()-lapse.t0)/LAPSE_MS;if(k>=1){lapse.mode='real';return r}return lungDays(pr*Math.max(0,k))}
-  if(lapse.mode==='preview'){const k=Math.min(1,(Date.now()-lapse.t0)/PREV_MS),pf=lungProgress(r+PREV_D);return lungDays(pr+(pf-pr)*(1-Math.pow(1-k,1.5)))}
+  if(lapse.mode==='preview'){return r+PREV_D*Math.min(1,(Date.now()-lapse.t0)/PREV_MS)}
   return r}
 setInterval(()=>{if(lapse.mode==='real'||introRunning||!S.onboarded||document.hidden)return;const h=document.querySelector('.hero[data-pg="bugun"]');if(!h||!h.classList.contains('on'))return;const vd=lapseDays();updateLung(vd);renderLapse(vd)},250);
-function renderLapse(vd){const box=$('lapse');if(!box)return;const r=realDays(),span=r+PREV_D,pv=lapse.mode==='preview';
+// Önizlemede gün sayısı ve saat de ileri akar. Turuncu olması gerçek sayaç olmadığını gösterir.
+function paintCount(d,pv){const n=Math.floor(d),h=d*24-n*24;$('days').firstChild.nodeValue=n;$('days').dataset.l=String(n).length;
+  const m=Math.floor(h*60);$('clock').textContent=pad(Math.floor(m/60))+':'+pad(m%60)+(pv?'':':'+pad(Math.floor(d*D/1000%60)));document.querySelector('.heroSide').classList.toggle('pv',pv)}
+const lpDate=d=>new Date(S.quitAt+d*D*1000).toLocaleDateString('tr-TR',{day:'numeric',month:'long',weekday:'long'});
+function renderLapse(vd){const box=$('lapse');if(!box)return;const r=realDays(),span=r+PREV_D,pv=lapse.mode==='preview';paintCount(pv?vd:r,pv);
   const pos=Math.min(100,vd/span*100),rp=r/span*100;
   $('lpFill').style.width=pos.toFixed(2)+'%';$('lpKnob').style.left=pos.toFixed(2)+'%';$('lpTick').style.left=rp.toFixed(2)+'%';
   box.classList.toggle('pv',pv);$('lungSvg').classList.toggle('fast',lapse.mode!=='real');document.querySelector('.lungPct').classList.toggle('pv',pv);
   const p=Math.floor(lungProgress(vd)*100),b=$('lpBtn');
-  if(lapse.mode==='replay'){$('lpTxt').innerHTML='Bırakış gününden bugüne temizleniyor · <b>%'+p+'</b>';b.textContent='Bugüne atla';b.hidden=false}
-  else if(pv){const k=Math.min(1,(Date.now()-lapse.t0)/PREV_MS);$('lpTxt').innerHTML='<b>Önizleme</b> · '+(k<1?'önündeki hafta oynuyor':'1 hafta sonra böyle olacak')+' · %'+p;b.textContent='Bugüne dön';b.hidden=false}
+  if(lapse.mode==='replay'){$('lpTxt').innerHTML='<b>'+lpDate(vd)+'</b><br>Bugüne geliyor · %'+p;b.textContent='Bugüne atla';b.hidden=false}
+  else if(pv){const g=Math.round(vd-r);$('lpTxt').innerHTML='<b>'+lpDate(vd)+'</b><br>'+(g?g+' gün sonra':'Bugün')+' · %'+p+' temiz';b.textContent='Bugüne dön';b.hidden=false}
   else{$('lpTxt').innerHTML='Bugün <b>%'+p+'</b> temiz · her gün daha da açılıyor';b.textContent='İleriyi önizle';b.hidden=!lapseOn()}
 }
 todayLayout(BUGUN);
